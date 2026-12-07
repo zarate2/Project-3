@@ -60,7 +60,7 @@ This records one completed personal qualification. The student should retain any
 
 ## Locked Changed-Input Record
 
-**Status: NOT STARTED.** This is a blank administrative template. No prediction, parameter selection, expected direction, or diagnosis has been supplied by AI. The old Project 2 after-run comparison does not satisfy this new record.
+**Status: PREDICTION AND RUN ARTIFACTS PRESERVED; STUDENT CONFIRMATIONS PENDING.** The original prediction is in [`docs/Locked-prediction.md`](Locked-prediction.md), and the factual reconciliation is in [`docs/Locked-prediction-results.md`](Locked-prediction-results.md). The old Project 2 after-run comparison is not used as this record.
 
 ### Required sequence
 
@@ -75,30 +75,30 @@ This records one completed personal qualification. The student should retain any
 | Field | Student entry |
 |---|---|
 | Author and timestamp with timezone | PENDING |
-| Baseline code/configuration and output reference | PENDING |
-| Exact material input and units | PENDING |
-| Old value | PENDING |
-| New value | PENDING |
-| Other settings held fixed | PENDING |
-| Expected output direction and finance reasoning | PENDING — human authored, AI off |
-| Expected action/system-decision effect and why | PENDING — human authored, AI off |
-| Prediction GitHub commit URL/SHA | PENDING |
-| Evidence that push/commit preceded execution | PENDING |
+| Baseline code/configuration and output reference | Code baseline `87c6f51`; baseline artifact is `outputs/locked-experiment/portfolio-test-baseline-13pct.json`. |
+| Exact material input and units | Net return target in the Watchlist & portfolio test; percentage points. |
+| Old value | 13% |
+| New value | 16% |
+| Other settings held fixed | BIL/NVDA/AAPL/PG/LQD; weights 14%/24%/24%/24%/14%; 13% volatility limit; 0.5% cost; 100% position cap; 60-month window. |
+| Expected output direction and finance reasoning | See the unchanged student prediction in `docs/Locked-prediction.md`; the expected shift was toward equities. Student AI-off confirmation remains pending. |
+| Expected action/system-decision effect and why | See `docs/Locked-prediction.md`; student AI-off confirmation remains pending. |
+| Prediction GitHub commit URL/SHA | `9bf290d` on `origin/main`. |
+| Evidence that push/commit preceded execution | Prediction commit `9bf290d` precedes result-artifact commit `bd3f98e` in the repository history. Exact execution timestamp remains pending. |
 | AI-off confirmation | PENDING — student's truthful account |
 
 ### After-run fields
 
 | Field | Student entry / actual artifact |
 |---|---|
-| Run timestamp, code commit, and exact configuration | PENDING |
-| Evidence AI was closed / fixed AI artifact if applicable | PENDING |
-| Before output and material values | PENDING |
-| After output and material values | PENDING |
-| Actual direction | PENDING |
-| Actual action/system-decision effect | PENDING |
-| Reconciliation to the unchanged prediction | PENDING |
-| Supported diagnosis if unexpected or action unchanged | PENDING |
-| Result artifact GitHub URL/SHA | PENDING |
+| Run timestamp, code commit, and exact configuration | Exact run timestamp pending; raw artifacts were preserved at result commit `bd3f98e`. Configuration and data hash are recorded in `docs/Locked-prediction-results.md`. |
+| Evidence AI was closed / fixed AI artifact if applicable | PENDING — student's truthful confirmation. |
+| Before output and material values | 13% target: entered weights net 16.856%, volatility 17.245%, failed volatility rule; lowest-risk grid was BIL 60%/NVDA 20%/AAPL 10%/PG 10%/LQD 0%, net 13.145%, volatility 11.626%, feasible. |
+| After output and material values | 16% target: entered weights net 16.856%, volatility 17.245%, failed volatility rule; no lowest-risk grid portfolio was feasible. |
+| Actual direction | Feasible lowest-risk grid alternative changed to no feasible grid alternative. The predicted exact weights did not appear. |
+| Actual action/system-decision effect | System decision remained `REVISE` for the entered weights in both runs; the 16% target eliminated the feasible grid alternative. |
+| Reconciliation to the unchanged prediction | Full factual reconciliation is in `docs/Locked-prediction-results.md`. |
+| Supported diagnosis if unexpected or action unchanged | Holding the 13% volatility limit fixed while raising the return target made the joint constraints infeasible on the 10-point grid; entered weights were unchanged by design. |
+| Result artifact GitHub URL/SHA | `bd3f98e` on `origin/main`; raw JSON artifacts are under `outputs/locked-experiment/`. |
 
 The final Brightspace validation attachment must contain the complete record, not only links to blank fields. Include links to the immutable original prediction and actual outputs as supporting evidence.
 

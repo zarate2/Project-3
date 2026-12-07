@@ -9,7 +9,7 @@ Prepared from the two retained [source documents](../sources/README.md). A compl
 | 1. Runnable Python web app a stranger can start | README, dependency file, source, clean-run evidence | Implemented; isolated copy run passed |
 | 2. Corporate/investment integration and disclosed reuse | Integration plan, actual source map, material input/output trace | Implemented; historical illustration with date limitations |
 | 3. Load-bearing GenAI call through Purdue, guard, challenged/corrected output | Implemented AI file/function; validation record | Real call, guarded response, and qualified student review preserved |
-| 4. Locked Changed-Input Record, prediction on GitHub before run, AI off | Validation record plus immutable prediction/output evidence | Not started |
+| 4. Locked Changed-Input Record, prediction on GitHub before run, AI off | Validation record plus immutable prediction/output evidence | Prediction and before/after artifacts preserved; student AI-off confirmation and exact run timestamps pending |
 | 5. Cross-component contradiction/shared-input failure test | Validation record plus actual test output | Passed; development evidence retained |
 | 6. Action plus approve/revise/defer/reject system verdict, limitations and reversals | Memo, app/output, Video 3 | Development memo/output present; student judgment pending |
 | 7. Opening AI/ownership and education statements | README, memo, each video, launch post | Draft wording; student review and runtime disclosure pending |
@@ -21,7 +21,7 @@ Prepared from the two retained [source documents](../sources/README.md). A compl
 - [x] Standalone local package with dependencies, README setup/run instructions, named empty credential variables, and reuse disclosures.
 - [x] Visible executed output showing material inputs, dates, finance results, and both decisions without running code.
 - [ ] Concise final decision memo with conditions and evidence.
-- [ ] Complete validation/AI-use record, actual AI challenge, cross-component test, and locked record.
+- [ ] Complete validation/AI-use record, actual AI challenge, cross-component test, and locked record. Prediction and raw portfolio-run artifacts are preserved; student AI-off confirmation and exact run timestamps remain.
 - [ ] Approximately 800-word launch-post draft; publishing optional.
 - [ ] Three separate YouTube videos within 6:00, 10:00, and 8:00; face on camera; Video 3 opens with the running app.
 - [ ] Enabled captions and three actual corrected transcripts in `docs/`.
