@@ -74,7 +74,7 @@ This records one completed personal qualification. The student should retain any
 
 | Field | Student entry |
 |---|---|
-| Author and timestamp with timezone | PENDING |
+| Author and timestamp with timezone | Student timestamp still needs the author's name; run times are recorded below as approximate. |
 | Baseline code/configuration and output reference | Code baseline `87c6f51`; baseline artifact is `outputs/locked-experiment/portfolio-test-baseline-13pct.json`. |
 | Exact material input and units | Net return target in the Watchlist & portfolio test; percentage points. |
 | Old value | 13% |
@@ -90,7 +90,7 @@ This records one completed personal qualification. The student should retain any
 
 | Field | Student entry / actual artifact |
 |---|---|
-| Run timestamp, code commit, and exact configuration | Exact run timestamp pending; raw artifacts were preserved at result commit `bd3f98e`. Configuration and data hash are recorded in `docs/Locked-prediction-results.md`. |
+| Run timestamp, code commit, and exact configuration | Student-reported approximate times in Eastern Standard Time: baseline 13% run on December 7, 2026 at about 1:41 a.m.; changed 16% run on December 7, 2026 at about 1:50 p.m. Raw artifacts were preserved at result commit `bd3f98e`; configuration and data hash are recorded in `docs/Locked-prediction-results.md`. |
 | Evidence AI was closed / fixed AI artifact if applicable | PENDING — student's truthful confirmation. |
 | Before output and material values | 13% target: entered weights net 16.856%, volatility 17.245%, failed volatility rule; lowest-risk grid was BIL 60%/NVDA 20%/AAPL 10%/PG 10%/LQD 0%, net 13.145%, volatility 11.626%, feasible. |
 | After output and material values | 16% target: entered weights net 16.856%, volatility 17.245%, failed volatility rule; no lowest-risk grid portfolio was feasible. |

@@ -2,6 +2,8 @@
 
 Prediction source: [`docs/Locked-prediction.md`](Locked-prediction.md), committed before these runs at `9bf290d`.
 
+Student-reported approximate run times, Eastern Standard Time: baseline 13% run on December 7, 2026 at about 1:41 a.m.; changed 16% run on December 7, 2026 at about 1:50 p.m.
+
 ## Controlled settings
 
 Both runs used the same five securities and entered weights:
