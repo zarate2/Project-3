@@ -1,0 +1,14 @@
+[
+  {
+    "id": "ELV_CAPITAL",
+    "kind": "Retained analyst note, not a verified filing excerpt",
+    "origin": "Final Ticker Project/MODEL_GUIDE.md",
+    "text": "The intended user is a buy-side analyst team advising a portfolio manager with no ELV position. The proposed action is **watch / defer**, subject to medical-cost recovery, cash conversion and regulated capital evidence. The model projects FY2026\u20132030 and supports a 12\u201324 month monitoring discussion.\n\n| Item | Treatment and unresolved risk |\n|---|---|\n| Blended gross margin | Calculated as (operating revenue \u2212 benefits \u2212 product costs) / operating revenue. FY2025 14.2638%. ELV does not report this as a consolidated gross-margin metric; it is not 1 minus medical benefit ratio. |\n| Expense proxy | Subtract selected PP&E D&A of 979 from reported operating expense; resulting cash-expense proxy / blended gross profit is 71.1989%. Other noncash expenses are not separately modeled. |\n| PP&E D&A | Prior Lab 10 uses Note 9 depreciation 94 plus software/leasehold amortization 885 =979, divided by opening PP&E 4679. Add separate intangible amortization 628. Their sum 1607 differs from reported CFO D&A 1546; this scope difference remains unresolved, not forced into a plug. |\n| Investment income | Normalize 2194 \u2212398 equity-method earnings =1796 and assume the remainder is cash. Flat portfolio and this cash classification are simplifying judgments. |\n| Financial-instrument losses | Reported 653 is reconciled historically but not projected. This is a forward assumption, not proof those losses cannot recur. |\n| Taxes | Use 24% normalized tax, replacing FY2025 1049/6710 =15.63%. Cash taxes equal modeled book taxes; no automatic tax asset on losses. |\n| Legal/other items | No blanket one-time addback. Historical operating expense is the anchor; the future ratio path is a judgment, not a fully audited adjusted-earnings reconciliation. |\n| Insurer capital | No consolidated cash or investments are added as surplus value. The cash floor does not establish statutory capital or cash distributable to the parent. |"
+  },
+  {
+    "id": "PORTFOLIO_LIMITS",
+    "kind": "Retained analyst note, not a verified filing excerpt",
+    "origin": "Project 2/docs/decision-memo.md",
+    "text": "The search is limited to four ETF proxies and a 5-point allocation grid. The evidence does not establish realized seven-year performance, reliable risk compensation, liquidity, turnover, taxes, or calibrated implementation cost. Further validation, independent review, and implementation evidence are required before adoption."
+  }
+]

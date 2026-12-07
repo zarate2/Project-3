@@ -1,0 +1,1522 @@
+{
+  "version": "0.1.0",
+  "generated_utc": "2026-12-07T03:06:26.562714+00:00",
+  "corporate": {
+    "inputs": {
+      "growth": 3.0,
+      "margin_shift": 0.0,
+      "expense_shift": 0.0,
+      "claims_days": 42.06944941068525,
+      "capex": 1116.0,
+      "tax": 24.0,
+      "investment_income": 1796.0,
+      "debt_rate": 4.374960993571741,
+      "repayment": 1000.0,
+      "buyback": 2605.0,
+      "ke": 10.0,
+      "terminal_growth": 2.5
+    },
+    "annual_assumptions": {
+      "growth": [
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03
+      ],
+      "margin": [
+        0.143,
+        0.145,
+        0.147,
+        0.148,
+        0.148
+      ],
+      "cash_opex_ratio": [
+        0.712,
+        0.708,
+        0.704,
+        0.7,
+        0.7
+      ],
+      "ppe_da_ratio": 0.2092327420388972,
+      "intangible_amort": 628.0,
+      "capex": 1116.0,
+      "tax": 0.24,
+      "benefit_share": 0.8749830284354874,
+      "claims_to_benefits": 0.11525876550872671,
+      "receivables_ratio": 0.10902704672443113,
+      "other_wc_ratio": 0.027046724431128027,
+      "investment_income": 1796.0,
+      "debt_rate": 0.04374960993571741,
+      "net_repayment": 1000.0,
+      "buyback": 2605.0,
+      "dividend": 1529.0,
+      "minimum_cash": 9491.0,
+      "revolver_limit": 5000.0,
+      "revolver_rate": 0.06,
+      "ke": 0.1,
+      "terminal_growth": 0.025,
+      "shares": 220.723898
+    },
+    "rows": [
+      {
+        "year": 2026,
+        "revenue": 203511.52000000002,
+        "cash": 9994.509708903348,
+        "receivables": 22188.260000000002,
+        "ppe": 4816.0,
+        "investments": 38584.0,
+        "intangibles": 10572.0,
+        "other_assets": 36158.32,
+        "claims": 17589.09169474655,
+        "debt": 31046.0,
+        "revolver": 0.0,
+        "other_liabilities": 28338.0,
+        "equity": 45195.9980141568,
+        "nci": 144.0,
+        "gross_profit": 29102.14736,
+        "direct_costs": 174409.37264000002,
+        "benefits": 152605.24106008065,
+        "products": 21804.13157991937,
+        "cash_opex": 20720.728920319998,
+        "ppe_da": 979.0,
+        "amort": 628.0,
+        "operating_income": 6774.418439680001,
+        "investment_income": 1796.0,
+        "interest": 1402.0,
+        "pretax": 7168.418439680001,
+        "tax": 1720.4204255232003,
+        "net_income": 5447.998014156801,
+        "other_wc_change": 160.3200000000005,
+        "capex": 1116.0,
+        "repayment": 1000.0,
+        "buyback": 2605.0,
+        "dividend": 1529.0,
+        "receivables_change": 646.260000000002,
+        "claims_change": 505.09169474654846,
+        "cfo": 6753.509708903347,
+        "cfi": -1116.0,
+        "fcfe": 4637.509708903347,
+        "opening_cash": 9491.0,
+        "revolver_change": -0.0,
+        "cff": -5134.0,
+        "cash_change": 503.509708903347,
+        "assets": 122313.08970890334,
+        "liabilities": 76973.09169474654,
+        "ebit": 6774.418439680001
+      },
+      {
+        "year": 2027,
+        "revenue": 209616.86560000002,
+        "cash": 10869.510186922305,
+        "receivables": 22853.9078,
+        "ppe": 4924.335114340671,
+        "investments": 38584.0,
+        "intangibles": 9944.0,
+        "other_assets": 36323.4496,
+        "claims": 18074.48494863308,
+        "debt": 30046.0,
+        "revolver": 0.0,
+        "other_liabilities": 28338.0,
+        "equity": 46896.7177526299,
+        "nci": 144.0,
+        "gross_profit": 30394.445512000002,
+        "direct_costs": 179222.420088,
+        "benefits": 156816.57589213538,
+        "products": 22405.84419586463,
+        "cash_opex": 21519.267422496,
+        "ppe_da": 1007.6648856593289,
+        "amort": 628.0,
+        "operating_income": 7239.513203844674,
+        "investment_income": 1796.0,
+        "interest": 1358.2503900642826,
+        "pretax": 7677.262813780391,
+        "tax": 1842.5430753072937,
+        "net_income": 5834.719738473097,
+        "other_wc_change": 165.1296,
+        "capex": 1116.0,
+        "repayment": 1000.0,
+        "buyback": 2605.0,
+        "dividend": 1529.0,
+        "receivables_change": 665.6477999999988,
+        "claims_change": 485.39325388653015,
+        "cfo": 7125.000478018957,
+        "cfi": -1116.0,
+        "fcfe": 5009.000478018957,
+        "opening_cash": 9994.509708903348,
+        "revolver_change": -0.0,
+        "cff": -5134.0,
+        "cash_change": 875.0004780189574,
+        "assets": 123499.20270126298,
+        "liabilities": 76458.48494863308,
+        "ebit": 7239.513203844674
+      },
+      {
+        "year": 2028,
+        "revenue": 215905.37156800003,
+        "cash": 12166.23589293189,
+        "receivables": 23539.525034000002,
+        "ppe": 5010.002975648746,
+        "investments": 38584.0,
+        "intangibles": 9316.0,
+        "other_assets": 36493.533088000004,
+        "claims": 18573.17161522753,
+        "debt": 29046.0,
+        "revolver": 0.0,
+        "other_liabilities": 28338.0,
+        "equity": 49008.125375353105,
+        "nci": 144.0,
+        "gross_profit": 31738.089620496004,
+        "direct_costs": 184167.28194750403,
+        "benefits": 161143.24609715934,
+        "products": 23024.03585034469,
+        "cash_opex": 22343.615092829186,
+        "ppe_da": 1030.332138691925,
+        "amort": 628.0,
+        "operating_income": 7736.142388974893,
+        "investment_income": 1796.0,
+        "interest": 1314.5007801285653,
+        "pretax": 8217.641608846328,
+        "tax": 1972.2339861231187,
+        "net_income": 6245.40762272321,
+        "other_wc_change": 170.08348800000033,
+        "capex": 1116.0,
+        "repayment": 1000.0,
+        "buyback": 2605.0,
+        "dividend": 1529.0,
+        "receivables_change": 685.6172340000012,
+        "claims_change": 498.6866665944508,
+        "cfo": 7546.725706009584,
+        "cfi": -1116.0,
+        "fcfe": 5430.725706009584,
+        "opening_cash": 10869.510186922305,
+        "revolver_change": -0.0,
+        "cff": -5134.0,
+        "cash_change": 1296.7257060095844,
+        "assets": 125109.29699058065,
+        "liabilities": 75957.17161522753,
+        "ebit": 7736.142388974893
+      },
+      {
+        "year": 2029,
+        "revenue": 222382.53271504003,
+        "cash": 13875.199031610548,
+        "receivables": 24245.710785020005,
+        "ppe": 5077.746315430724,
+        "investments": 38584.0,
+        "intangibles": 8688.0,
+        "other_assets": 36668.71908064,
+        "claims": 19107.939604524116,
+        "debt": 28046.0,
+        "revolver": 0.0,
+        "other_liabilities": 28338.0,
+        "equity": 51503.435608177155,
+        "nci": 144.0,
+        "gross_profit": 32912.614841825925,
+        "direct_costs": 189469.91787321412,
+        "benefits": 165782.96253812796,
+        "products": 23686.955335086153,
+        "cash_opex": 23038.830389278148,
+        "ppe_da": 1048.2566602180214,
+        "amort": 628.0,
+        "operating_income": 8197.527792329756,
+        "investment_income": 1796.0,
+        "interest": 1270.751170192848,
+        "pretax": 8722.77662213691,
+        "tax": 2093.466389312858,
+        "net_income": 6629.310232824051,
+        "other_wc_change": 175.18599263999985,
+        "capex": 1116.0,
+        "repayment": 1000.0,
+        "buyback": 2605.0,
+        "dividend": 1529.0,
+        "receivables_change": 706.1857510200025,
+        "claims_change": 534.7679892965862,
+        "cfo": 7958.963138678656,
+        "cfi": -1116.0,
+        "fcfe": 5842.963138678656,
+        "opening_cash": 12166.23589293189,
+        "revolver_change": -0.0,
+        "cff": -5134.0,
+        "cash_change": 1708.963138678656,
+        "assets": 127139.37521270127,
+        "liabilities": 75491.93960452412,
+        "ebit": 8197.527792329756
+      },
+      {
+        "year": 2030,
+        "revenue": 229054.00869649122,
+        "cash": 15857.964995824768,
+        "receivables": 24973.0821085706,
+        "ppe": 5131.315530475247,
+        "investments": 38584.0,
+        "intangibles": 8060.0,
+        "other_assets": 36849.1606530592,
+        "claims": 19681.177792659837,
+        "debt": 27046.0,
+        "revolver": 0.0,
+        "other_liabilities": 28338.0,
+        "equity": 54246.34549526997,
+        "nci": 144.0,
+        "gross_profit": 33899.993287080695,
+        "direct_costs": 195154.01540941052,
+        "benefits": 170756.45141427178,
+        "products": 24397.563995138742,
+        "cash_opex": 23729.995300956485,
+        "ppe_da": 1062.4307849554775,
+        "amort": 628.0,
+        "operating_income": 8479.567201168733,
+        "investment_income": 1796.0,
+        "interest": 1227.0015602571304,
+        "pretax": 9048.565640911602,
+        "tax": 2171.6557538187844,
+        "net_income": 6876.909887092817,
+        "other_wc_change": 180.44157241919982,
+        "capex": 1116.0,
+        "repayment": 1000.0,
+        "buyback": 2605.0,
+        "dividend": 1529.0,
+        "receivables_change": 727.3713235505966,
+        "claims_change": 573.2381881357214,
+        "cfo": 8232.76596421422,
+        "cfi": -1116.0,
+        "fcfe": 6116.765964214221,
+        "opening_cash": 13875.199031610548,
+        "revolver_change": -0.0,
+        "cff": -5134.0,
+        "cash_change": 1982.7659642142207,
+        "assets": 129455.52328792983,
+        "liabilities": 75065.17779265984,
+        "ebit": 8479.567201168733
+      }
+    ],
+    "checks": [
+      {
+        "name": "Filing assets aggregation",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "Filing liabilities aggregation",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "Filing balance sheet",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "Filing operating revenue",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "Filing pretax income",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "Filing net income",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "Filing common income",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "Filing cash roll-forward incl. FX",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "Opening cash traces to filing",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "Opening receivables traces to filing",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "Opening ppe traces to filing",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "Opening investments traces to filing",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "Opening intangibles traces to filing",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "Opening other_assets traces to filing",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "Opening claims traces to filing",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "Opening debt traces to filing",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "Opening other_liabilities traces to filing",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "Opening equity traces to filing",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "Opening nci traces to filing",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "Opening revenue traces to filing",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "Share denominator traces to filing",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "2026 balance sheet",
+        "gap": -7.275957614183426e-12,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "2026 cash flow ties to cash",
+        "gap": 9.094947017729282e-13,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "2026 FCFE cash bridge",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "2026 liquidity / revolver",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "2026 nonnegative assets / debt",
+        "gap": 4816.0,
+        "tolerance": 0.0,
+        "pass": true
+      },
+      {
+        "name": "2026 finite outputs",
+        "gap": 0.0,
+        "pass": true
+      },
+      {
+        "name": "2027 balance sheet",
+        "gap": 7.275957614183426e-12,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "2027 cash flow ties to cash",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "2027 FCFE cash bridge",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "2027 liquidity / revolver",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "2027 nonnegative assets / debt",
+        "gap": 4924.335114340671,
+        "tolerance": 0.0,
+        "pass": true
+      },
+      {
+        "name": "2027 finite outputs",
+        "gap": 0.0,
+        "pass": true
+      },
+      {
+        "name": "2028 balance sheet",
+        "gap": 1.4551915228366852e-11,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "2028 cash flow ties to cash",
+        "gap": 9.094947017729282e-13,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "2028 FCFE cash bridge",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "2028 liquidity / revolver",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "2028 nonnegative assets / debt",
+        "gap": 5010.002975648746,
+        "tolerance": 0.0,
+        "pass": true
+      },
+      {
+        "name": "2028 finite outputs",
+        "gap": 0.0,
+        "pass": true
+      },
+      {
+        "name": "2029 balance sheet",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "2029 cash flow ties to cash",
+        "gap": 9.094947017729282e-13,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "2029 FCFE cash bridge",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "2029 liquidity / revolver",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "2029 nonnegative assets / debt",
+        "gap": 5077.746315430724,
+        "tolerance": 0.0,
+        "pass": true
+      },
+      {
+        "name": "2029 finite outputs",
+        "gap": 0.0,
+        "pass": true
+      },
+      {
+        "name": "2030 balance sheet",
+        "gap": 1.4551915228366852e-11,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "2030 cash flow ties to cash",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "2030 FCFE cash bridge",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "2030 liquidity / revolver",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "2030 nonnegative assets / debt",
+        "gap": 5131.315530475247,
+        "tolerance": 0.0,
+        "pass": true
+      },
+      {
+        "name": "2030 finite outputs",
+        "gap": 0.0,
+        "pass": true
+      },
+      {
+        "name": "Positive final and terminal FCFE",
+        "gap": 6116.765964214221,
+        "pass": true
+      },
+      {
+        "name": "Direct equity valuation reconciliation",
+        "gap": 7.275957614183426e-12,
+        "tolerance": 1e-06,
+        "pass": true
+      }
+    ],
+    "valid": true,
+    "warnings": [],
+    "valuation": {
+      "pv_flows": 20224.62519455387,
+      "terminal_cash": 7294.685113319576,
+      "terminal_value": 97262.46817759433,
+      "pv_terminal": 60392.34042483083,
+      "equity": 80616.9656193847,
+      "shares": 220.723898,
+      "per_share": 365.23895395950603,
+      "terminal_share": 0.749126935761388,
+      "bridge_gap": 7.275957614183426e-12
+    }
+  },
+  "corporate_downside": {
+    "inputs": {
+      "growth": 2.0,
+      "margin_shift": -0.5,
+      "expense_shift": 1.0,
+      "claims_days": 42.06944941068525,
+      "capex": 1300.0,
+      "tax": 24.0,
+      "investment_income": 1796.0,
+      "debt_rate": 4.374960993571741,
+      "repayment": 1000.0,
+      "buyback": 2605.0,
+      "ke": 11.0,
+      "terminal_growth": 2.0
+    },
+    "annual_assumptions": {
+      "growth": [
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02
+      ],
+      "margin": [
+        0.13799999999999998,
+        0.13999999999999999,
+        0.142,
+        0.143,
+        0.143
+      ],
+      "cash_opex_ratio": [
+        0.722,
+        0.718,
+        0.714,
+        0.71,
+        0.71
+      ],
+      "ppe_da_ratio": 0.2092327420388972,
+      "intangible_amort": 628.0,
+      "capex": 1300.0,
+      "tax": 0.24,
+      "benefit_share": 0.8749830284354874,
+      "claims_to_benefits": 0.11525876550872671,
+      "receivables_ratio": 0.10902704672443113,
+      "other_wc_ratio": 0.027046724431128027,
+      "investment_income": 1796.0,
+      "debt_rate": 0.04374960993571741,
+      "net_repayment": 1000.0,
+      "buyback": 2605.0,
+      "dividend": 1529.0,
+      "minimum_cash": 9491.0,
+      "revolver_limit": 5000.0,
+      "revolver_rate": 0.06,
+      "ke": 0.11,
+      "terminal_growth": 0.02,
+      "shares": 220.723898
+    },
+    "rows": [
+      {
+        "year": 2026,
+        "revenue": 201535.68,
+        "cash": 9516.45090935085,
+        "receivables": 21972.84,
+        "ppe": 5000.0,
+        "investments": 38584.0,
+        "intangibles": 10572.0,
+        "other_assets": 36104.88,
+        "claims": 17519.94764043565,
+        "debt": 31046.0,
+        "revolver": 0.0,
+        "other_liabilities": 28338.0,
+        "equity": 44702.2232689152,
+        "nci": 144.0,
+        "gross_profit": 27811.923839999996,
+        "direct_costs": 173723.75616,
+        "benefits": 152005.33827606495,
+        "products": 21718.417883935035,
+        "cash_opex": 20080.209012479998,
+        "ppe_da": 979.0,
+        "amort": 628.0,
+        "operating_income": 6124.714827519998,
+        "investment_income": 1796.0,
+        "interest": 1402.0,
+        "pretax": 6518.714827519998,
+        "tax": 1564.4915586047994,
+        "net_income": 4954.223268915199,
+        "other_wc_change": 106.87999999999981,
+        "capex": 1300.0,
+        "repayment": 1000.0,
+        "buyback": 2605.0,
+        "dividend": 1529.0,
+        "receivables_change": 430.84000000000015,
+        "claims_change": 435.9476404356501,
+        "cfo": 6459.450909350849,
+        "cfi": -1300.0,
+        "fcfe": 4159.450909350849,
+        "opening_cash": 9491.0,
+        "revolver_change": -0.0,
+        "cff": -5134.0,
+        "cash_change": 25.450909350848633,
+        "assets": 121750.17090935085,
+        "liabilities": 76903.94764043565,
+        "ebit": 6124.714827519998
+      },
+      {
+        "year": 2027,
+        "revenue": 205566.3936,
+        "cash": 9745.38046174865,
+        "receivables": 22412.2968,
+        "ppe": 5253.836289805514,
+        "investments": 38584.0,
+        "intangibles": 9944.0,
+        "other_assets": 36213.8976,
+        "claims": 17828.88407214635,
+        "debt": 30046.0,
+        "revolver": 0.0,
+        "other_liabilities": 28338.0,
+        "equity": 45796.52707940782,
+        "nci": 144.0,
+        "gross_profit": 28779.295103999997,
+        "direct_costs": 176787.09849600002,
+        "benefits": 154685.71083035288,
+        "products": 22101.38766564714,
+        "cash_opex": 20663.533884671997,
+        "ppe_da": 1046.163710194486,
+        "amort": 628.0,
+        "operating_income": 6441.597509133514,
+        "investment_income": 1796.0,
+        "interest": 1358.2503900642826,
+        "pretax": 6879.347119069231,
+        "tax": 1651.0433085766153,
+        "net_income": 5228.303810492615,
+        "other_wc_change": 109.01760000000047,
+        "capex": 1300.0,
+        "repayment": 1000.0,
+        "buyback": 2605.0,
+        "dividend": 1529.0,
+        "receivables_change": 439.45679999999993,
+        "claims_change": 308.93643171069925,
+        "cfo": 6662.929552397801,
+        "cfi": -1300.0,
+        "fcfe": 4362.929552397801,
+        "opening_cash": 9516.45090935085,
+        "revolver_change": -0.0,
+        "cff": -5134.0,
+        "cash_change": 228.92955239780076,
+        "assets": 122153.41115155416,
+        "liabilities": 76212.88407214635,
+        "ebit": 6441.597509133514
+      },
+      {
+        "year": 2028,
+        "revenue": 209677.721472,
+        "cash": 10318.435822887226,
+        "receivables": 22860.542736,
+        "ppe": 5454.5617166660395,
+        "investments": 38584.0,
+        "intangibles": 9316.0,
+        "other_assets": 36325.095552,
+        "claims": 18143.169982069303,
+        "debt": 29046.0,
+        "revolver": 0.0,
+        "other_liabilities": 28338.0,
+        "equity": 47187.46584548397,
+        "nci": 144.0,
+        "gross_profit": 29774.236449024,
+        "direct_costs": 179903.485022976,
+        "benefits": 157412.4961515019,
+        "products": 22490.98887147411,
+        "cash_opex": 21258.804824603136,
+        "ppe_da": 1099.274573139474,
+        "amort": 628.0,
+        "operating_income": 6788.1570512813905,
+        "investment_income": 1796.0,
+        "interest": 1314.5007801285653,
+        "pretax": 7269.656271152825,
+        "tax": 1744.717505076678,
+        "net_income": 5524.938766076147,
+        "other_wc_change": 111.19795199999984,
+        "capex": 1300.0,
+        "repayment": 1000.0,
+        "buyback": 2605.0,
+        "dividend": 1529.0,
+        "receivables_change": 448.24593599999935,
+        "claims_change": 314.2859099229536,
+        "cfo": 7007.055361138576,
+        "cfi": -1300.0,
+        "fcfe": 4707.055361138576,
+        "opening_cash": 9745.38046174865,
+        "revolver_change": -0.0,
+        "cff": -5134.0,
+        "cash_change": 573.0553611385758,
+        "assets": 122858.63582755327,
+        "liabilities": 75527.1699820693,
+        "ebit": 6788.1570512813905
+      },
+      {
+        "year": 2029,
+        "revenue": 213871.27590144,
+        "cash": 11219.53603789135,
+        "receivables": 23317.75359072,
+        "ppe": 5613.28881206761,
+        "investments": 38584.0,
+        "intangibles": 8688.0,
+        "other_assets": 36438.51746304,
+        "claims": 18484.464578235504,
+        "debt": 28046.0,
+        "revolver": 0.0,
+        "other_liabilities": 28338.0,
+        "equity": 48848.63132548346,
+        "nci": 144.0,
+        "gross_profit": 30583.59245390592,
+        "direct_costs": 183287.6834475341,
+        "benefits": 160373.61233784835,
+        "products": 22914.071109685756,
+        "cash_opex": 21714.350642273203,
+        "ppe_da": 1141.2729045984297,
+        "amort": 628.0,
+        "operating_income": 7099.968907034287,
+        "investment_income": 1796.0,
+        "interest": 1270.751170192848,
+        "pretax": 7625.217736841439,
+        "tax": 1830.052256841945,
+        "net_income": 5795.165479999494,
+        "other_wc_change": 113.42191104000007,
+        "capex": 1300.0,
+        "repayment": 1000.0,
+        "buyback": 2605.0,
+        "dividend": 1529.0,
+        "receivables_change": 457.2108547200005,
+        "claims_change": 341.2945961662008,
+        "cfo": 7335.100215004124,
+        "cfi": -1300.0,
+        "fcfe": 5035.100215004124,
+        "opening_cash": 10318.435822887226,
+        "revolver_change": -0.0,
+        "cff": -5134.0,
+        "cash_change": 901.100215004124,
+        "assets": 123861.09590371896,
+        "liabilities": 74868.46457823551,
+        "ebit": 7099.968907034287
+      },
+      {
+        "year": 2030,
+        "revenue": 218148.70141946882,
+        "cash": 12313.651089364364,
+        "receivables": 23784.108662534403,
+        "ppe": 5738.80500206244,
+        "investments": 38584.0,
+        "intangibles": 8060.0,
+        "other_assets": 36554.2078123008,
+        "claims": 18854.153869800215,
+        "debt": 27046.0,
+        "revolver": 0.0,
+        "other_liabilities": 28338.0,
+        "equity": 50652.618696461795,
+        "nci": 144.0,
+        "gross_profit": 31195.26430298404,
+        "direct_costs": 186953.4371164848,
+        "benefits": 163581.08458460533,
+        "products": 23372.35253187947,
+        "cash_opex": 22148.637655118666,
+        "ppe_da": 1174.4838100051697,
+        "amort": 628.0,
+        "operating_income": 7244.142837860205,
+        "investment_income": 1796.0,
+        "interest": 1227.0015602571304,
+        "pretax": 7813.141277603075,
+        "tax": 1875.1539066247378,
+        "net_income": 5937.987370978337,
+        "other_wc_change": 115.69034926080045,
+        "capex": 1300.0,
+        "repayment": 1000.0,
+        "buyback": 2605.0,
+        "dividend": 1529.0,
+        "receivables_change": 466.35507181440335,
+        "claims_change": 369.6892915647113,
+        "cfo": 7528.115051473013,
+        "cfi": -1300.0,
+        "fcfe": 5228.115051473013,
+        "opening_cash": 11219.53603789135,
+        "revolver_change": -0.0,
+        "cff": -5134.0,
+        "cash_change": 1094.1150514730134,
+        "assets": 125034.77256626202,
+        "liabilities": 74238.15386980021,
+        "ebit": 7244.142837860205
+      }
+    ],
+    "checks": [
+      {
+        "name": "Filing assets aggregation",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "Filing liabilities aggregation",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "Filing balance sheet",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "Filing operating revenue",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "Filing pretax income",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "Filing net income",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "Filing common income",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "Filing cash roll-forward incl. FX",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "Opening cash traces to filing",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "Opening receivables traces to filing",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "Opening ppe traces to filing",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "Opening investments traces to filing",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "Opening intangibles traces to filing",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "Opening other_assets traces to filing",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "Opening claims traces to filing",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "Opening debt traces to filing",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "Opening other_liabilities traces to filing",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "Opening equity traces to filing",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "Opening nci traces to filing",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "Opening revenue traces to filing",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "Share denominator traces to filing",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "2026 balance sheet",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "2026 cash flow ties to cash",
+        "gap": 9.094947017729282e-13,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "2026 FCFE cash bridge",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "2026 liquidity / revolver",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "2026 nonnegative assets / debt",
+        "gap": 5000.0,
+        "tolerance": 0.0,
+        "pass": true
+      },
+      {
+        "name": "2026 finite outputs",
+        "gap": 0.0,
+        "pass": true
+      },
+      {
+        "name": "2027 balance sheet",
+        "gap": -7.275957614183426e-12,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "2027 cash flow ties to cash",
+        "gap": -9.094947017729282e-13,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "2027 FCFE cash bridge",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "2027 liquidity / revolver",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "2027 nonnegative assets / debt",
+        "gap": 5253.836289805514,
+        "tolerance": 0.0,
+        "pass": true
+      },
+      {
+        "name": "2027 finite outputs",
+        "gap": 0.0,
+        "pass": true
+      },
+      {
+        "name": "2028 balance sheet",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "2028 cash flow ties to cash",
+        "gap": 9.094947017729282e-13,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "2028 FCFE cash bridge",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "2028 liquidity / revolver",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "2028 nonnegative assets / debt",
+        "gap": 5454.5617166660395,
+        "tolerance": 0.0,
+        "pass": true
+      },
+      {
+        "name": "2028 finite outputs",
+        "gap": 0.0,
+        "pass": true
+      },
+      {
+        "name": "2029 balance sheet",
+        "gap": -7.275957614183426e-12,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "2029 cash flow ties to cash",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "2029 FCFE cash bridge",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "2029 liquidity / revolver",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "2029 nonnegative assets / debt",
+        "gap": 5613.28881206761,
+        "tolerance": 0.0,
+        "pass": true
+      },
+      {
+        "name": "2029 finite outputs",
+        "gap": 0.0,
+        "pass": true
+      },
+      {
+        "name": "2030 balance sheet",
+        "gap": 1.4551915228366852e-11,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "2030 cash flow ties to cash",
+        "gap": 9.094947017729282e-13,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "2030 FCFE cash bridge",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "2030 liquidity / revolver",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      },
+      {
+        "name": "2030 nonnegative assets / debt",
+        "gap": 5738.80500206244,
+        "tolerance": 0.0,
+        "pass": true
+      },
+      {
+        "name": "2030 finite outputs",
+        "gap": 0.0,
+        "pass": true
+      },
+      {
+        "name": "Positive final and terminal FCFE",
+        "gap": 5228.115051473013,
+        "pass": true
+      },
+      {
+        "name": "Direct equity valuation reconciliation",
+        "gap": 0.0,
+        "tolerance": 1e-06,
+        "pass": true
+      }
+    ],
+    "valid": true,
+    "warnings": [],
+    "valuation": {
+      "pv_flows": 17149.47117233467,
+      "terminal_cash": 6352.677352502474,
+      "terminal_value": 70585.30391669416,
+      "pv_terminal": 41888.94235077912,
+      "equity": 59038.41352311379,
+      "shares": 220.723898,
+      "per_share": 267.4763089002433,
+      "terminal_share": 0.709520121748858,
+      "bridge_gap": 0.0
+    }
+  },
+  "corporate_metadata": {
+    "ticker": "ELV",
+    "company": "Elevance Health, Inc.",
+    "valuation_date": "2025-12-31",
+    "filing_date": "2026-02-06",
+    "market_reference_date": "2026-09-10",
+    "built": "2026-10-19",
+    "price": 350.55,
+    "units": "USD millions, except dollars per share and million shares",
+    "user": "Buy-side analyst / portfolio manager; fund has no position",
+    "horizon": "Five forecast years 2026\u20132030; 12\u201324 month monitoring",
+    "basis": "Retrospective FY2025-base exercise using the subsequently published 2025 10-K. September 10, 2026 prices are separately dated references; no same-date upside or current recommendation is claimed.",
+    "action": "WATCH / DEFER \u2014 analyst draft; validate medical-cost recovery, regulated capital and parent distribution capacity.",
+    "eligibility": "The supplied Project 1 brief excludes insurers and requires FCFF/WACC and enterprise multiples. This requested ELV/FCFE build is a disclosed departure; instructor acceptance is unresolved.",
+    "limitation": "Consolidated FCFE is a proxy, not verified cash distributable from regulated subsidiaries. A fixed cash floor does not test statutory capital adequacy."
+  },
+  "portfolio": {
+    "config": {
+      "version": "0.2.1",
+      "portfolio_label": "U.S. stock and bond portfolio",
+      "decision_date": "2026-11-23",
+      "horizon_years": 7,
+      "scheduled_withdrawals": false,
+      "tickers": [
+        "BIL",
+        "IEF",
+        "LQD",
+        "VTI"
+      ],
+      "benchmark_weights": [
+        0,
+        0.2,
+        0.2,
+        0.6
+      ],
+      "return_premium": 0.04,
+      "additional_annual_cost": 0.0025,
+      "volatility_limit": 0.12,
+      "equity_weight_limit": 1.0,
+      "window_months": 60,
+      "equity_return_shift": 0.0
+    },
+    "price_source": {
+      "first_month": "2016-10-01",
+      "last_month": "2026-10-01",
+      "available_returns": 120,
+      "window_months": 60,
+      "retrieved_date": "2026-11-22",
+      "manifest": "sources/market/manifest.json",
+      "csv_sha256": "6a718fdae8a7c1eb4fe475a6eb6992aa0e3d8ad09db0f70f6c1c924b6af5cb47"
+    },
+    "signal": {
+      "series": "DGS3MO",
+      "vintage_date": "2026-11-22",
+      "file": "sources/market/DGS3MO.csv",
+      "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DGS3MO&vintage_date=2026-11-22",
+      "definition_url": "https://fred.stlouisfed.org/series/DGS3MO",
+      "sha256": "a79816524cceebae9a6f1569486959de85c406cfcfa2c87446c6dba7f6e1cf13",
+      "downloaded_utc": "2026-11-22T20:54:07.481087+00:00",
+      "units": "Percent per annum, investment basis",
+      "availability_rule": "Exact previous-calendar-day ALFRED vintage, fetched before the proposed decision day; no current-data fallback.",
+      "observation_date": "2026-11-19",
+      "rate_percent": 4.34,
+      "rate": 0.0434,
+      "decision_date": "2026-11-23"
+    },
+    "net_return_target": 0.0834,
+    "estimate": {
+      "sleeves": [
+        {
+          "name": "BIL",
+          "return": 0.03667156413091859,
+          "volatility": 0.004872127598099254,
+          "reserve": true
+        },
+        {
+          "name": "IEF",
+          "return": -0.010805919531034623,
+          "volatility": 0.07788790198546375,
+          "reserve": true
+        },
+        {
+          "name": "LQD",
+          "return": -0.0041503998636663215,
+          "volatility": 0.09851496361869454,
+          "reserve": false
+        },
+        {
+          "name": "VTI",
+          "return": 0.1165406542667412,
+          "volatility": 0.15751474710988292,
+          "reserve": false
+        }
+      ],
+      "correlations": [
+        [
+          1.0,
+          0.21541311965664622,
+          0.282853428238521,
+          0.24260457192713306
+        ],
+        [
+          0.21541311965664622,
+          1.0,
+          0.9338722092817835,
+          0.5317780796733119
+        ],
+        [
+          0.282853428238521,
+          0.9338722092817835,
+          1.0,
+          0.7128752203437682
+        ],
+        [
+          0.24260457192713306,
+          0.5317780796733119,
+          0.7128752203437682,
+          1.0
+        ]
+      ],
+      "observations": 60,
+      "first_return_month": "2021-11-01",
+      "last_return_month": "2026-10-01"
+    },
+    "portfolios": {
+      "Equal weight": {
+        "weights": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "volatility": 0.07538135173318147,
+        "gross_return": 0.03456397475073971,
+        "net_return": 0.03206397475073971,
+        "rules": {
+          "Fully invested and long-only": "PASS",
+          "Net return proxy >= Treasury rate + premium": "FAIL",
+          "Annual volatility <= limit": "PASS",
+          "U.S. equity weight <= configured cap": "PASS"
+        },
+        "failed_rules": [
+          "Net return proxy >= Treasury rate + premium"
+        ],
+        "modeled_verdict": "FAIL",
+        "deployment_verdict": "FAIL \u2014 validation and review incomplete"
+      },
+      "Inverse volatility": {
+        "weights": [
+          0.8749365431128194,
+          0.054729969220137606,
+          0.04327060906995657,
+          0.02706287859708639
+        ],
+        "volatility": 0.01337106891030186,
+        "gross_return": 0.034468219155978294,
+        "net_return": 0.03196821915597829,
+        "rules": {
+          "Fully invested and long-only": "PASS",
+          "Net return proxy >= Treasury rate + premium": "FAIL",
+          "Annual volatility <= limit": "PASS",
+          "U.S. equity weight <= configured cap": "PASS"
+        },
+        "failed_rules": [
+          "Net return proxy >= Treasury rate + premium"
+        ],
+        "modeled_verdict": "FAIL",
+        "deployment_verdict": "FAIL \u2014 validation and review incomplete"
+      },
+      "60/40 benchmark": {
+        "weights": [
+          0,
+          0.2,
+          0.2,
+          0.6
+        ],
+        "volatility": 0.11981960010983875,
+        "gross_return": 0.06693312868110453,
+        "net_return": 0.06443312868110453,
+        "rules": {
+          "Fully invested and long-only": "PASS",
+          "Net return proxy >= Treasury rate + premium": "FAIL",
+          "Annual volatility <= limit": "PASS",
+          "U.S. equity weight <= configured cap": "PASS"
+        },
+        "failed_rules": [
+          "Net return proxy >= Treasury rate + premium"
+        ],
+        "modeled_verdict": "FAIL",
+        "deployment_verdict": "FAIL \u2014 validation and review incomplete"
+      },
+      "Constrained portfolio": {
+        "weights": [
+          0.35,
+          0.0,
+          0.0,
+          0.65
+        ],
+        "volatility": 0.1028115959860662,
+        "gross_return": 0.0885864727192033,
+        "net_return": 0.08608647271920329,
+        "rules": {
+          "Fully invested and long-only": "PASS",
+          "Net return proxy >= Treasury rate + premium": "PASS",
+          "Annual volatility <= limit": "PASS",
+          "U.S. equity weight <= configured cap": "PASS"
+        },
+        "failed_rules": [],
+        "modeled_verdict": "PASS",
+        "deployment_verdict": "FAIL \u2014 validation and review incomplete"
+      }
+    },
+    "best_within_risk": {
+      "weights": [
+        0.25,
+        0.0,
+        0.0,
+        0.75
+      ],
+      "volatility": 0.11843745518055378,
+      "gross_return": 0.09657338173278555,
+      "net_return": 0.09407338173278555,
+      "rules": {
+        "Fully invested and long-only": "PASS",
+        "Net return proxy >= Treasury rate + premium": "PASS",
+        "Annual volatility <= limit": "PASS",
+        "U.S. equity weight <= configured cap": "PASS"
+      },
+      "failed_rules": [],
+      "modeled_verdict": "PASS",
+      "deployment_verdict": "FAIL \u2014 validation and review incomplete"
+    },
+    "status": "FEASIBLE",
+    "decision": "PILOT in paper research only, with 0% new capital authorized. Consider adoption only after the assumptions are reviewed and independent performance, costs, liquidity and implementation evidence support it.",
+    "deployment_gaps": [
+      "student and committee review",
+      "independent performance evaluation",
+      "observed costs, liquidity and implementation evidence"
+    ]
+  },
+  "integration": {
+    "policy": {
+      "requested_weight": 0.05,
+      "position_cap": 0.1,
+      "loss_budget": 0.01,
+      "reference_price": 350.55,
+      "reference_date": "2025-12-31",
+      "valuation_date": "2025-12-31"
+    },
+    "valid": true,
+    "errors": [],
+    "stress_value_per_share": 267.4763089002433,
+    "scenario_loss_fraction": 0.23698100442092918,
+    "max_elv_weight": 0.04219747495979826,
+    "requested_scenario_loss": 0.011849050221046459,
+    "candidate_scenario_loss": 0.01,
+    "illustrative_weights": {
+      "BIL": 0.33523088376407056,
+      "IEF": 0.0,
+      "LQD": 0.0,
+      "VTI": 0.6225716412761311,
+      "ELV": 0.04219747495979826
+    },
+    "funding": "Scale all ETF core weights proportionately to fund ELV.",
+    "combined_return": null,
+    "combined_volatility": null,
+    "capital_authorized": 0,
+    "action": "HOLD integrated recommendation pending AI evidence review; sizing below is a diagnostic only.",
+    "system_verdict": "DEFER",
+    "ai_gate": "PENDING",
+    "review_reasons": [
+      "Required AI evidence review is pending or on hold.",
+      "Corporate valuation and ETF estimation dates differ; this is a historical illustration.",
+      "Combined ELV/ETF returns, covariance, costs, and liquidity have not been validated.",
+      "Insurer distributable capital and the final mandate require human review."
+    ],
+    "scope": "Hypothetical exposure budget; scenario loss is not a maximum loss or a probability.",
+    "reversal_triggers": [
+      "Refresh/align source dates before a current decision.",
+      "Validate extended-portfolio risk, costs and liquidity.",
+      "Resolve AI challenges and document personal review.",
+      "Recompute or stop on corporate-check, source-integrity or mandate failure."
+    ]
+  }
+}

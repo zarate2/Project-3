@@ -1,0 +1,145 @@
+{
+  "date": "2026-12-06",
+  "files": [
+    {
+      "source": "Final Ticker Project/model.py",
+      "copy": "corporate/model.py",
+      "source_sha256": "59ecd1a0151296e6dcb7cf8ef300155b7c300ba93b89aa57831ffa286078c4ec",
+      "copied_sha256": "01ab3bbc3a4ff0a84599bf43aa6cdeed2cde2d02b7c054aef09c98a6d6c036bf",
+      "change": "Package-relative imports only"
+    },
+    {
+      "source": "Final Ticker Project/elv_forecast.py",
+      "copy": "corporate/elv_forecast.py",
+      "source_sha256": "bbb28ee95070c859702aeb35189d70955adec1cc32760ac159cbf83cd382a906",
+      "copied_sha256": "bbb28ee95070c859702aeb35189d70955adec1cc32760ac159cbf83cd382a906",
+      "change": "Unchanged"
+    },
+    {
+      "source": "Final Ticker Project/research/SOURCES.json",
+      "copy": "corporate/research/SOURCES.json",
+      "source_sha256": "a236a5b1addb16f00003dc63eb26539e86370158886391ce2dedd829ceb11e9a",
+      "copied_sha256": "a236a5b1addb16f00003dc63eb26539e86370158886391ce2dedd829ceb11e9a",
+      "change": "Unchanged"
+    },
+    {
+      "source": "Final Ticker Project/research/HISTORICAL_INPUTS.json",
+      "copy": "corporate/research/HISTORICAL_INPUTS.json",
+      "source_sha256": "58a1ddcccc3b780c1d036cce0fcaeffce9639cff48d2490ae941565d03f0dc56",
+      "copied_sha256": "58a1ddcccc3b780c1d036cce0fcaeffce9639cff48d2490ae941565d03f0dc56",
+      "change": "Unchanged"
+    },
+    {
+      "source": "Final Ticker Project/MODEL_GUIDE.md",
+      "copy": "corporate/MODEL_GUIDE.md",
+      "source_sha256": "9cb2c5180a28a41bbf6d79ef4dab2c3eecefc0cd0e4bcea9d7b8cb3c8d05e051",
+      "copied_sha256": "9cb2c5180a28a41bbf6d79ef4dab2c3eecefc0cd0e4bcea9d7b8cb3c8d05e051",
+      "change": "Unchanged"
+    },
+    {
+      "source": "Project 2/model.py",
+      "copy": "investment/model.py",
+      "source_sha256": "d4eefecc28c72774d641d5ca0f8518d270f0301b8f0f421fab821354ead7a5b6",
+      "copied_sha256": "982d6c20a89c41e28ec0466a67498655599241138a0789cc597d3a78ae86bf8a",
+      "change": "Package-relative imports only"
+    },
+    {
+      "source": "Project 2/portfolio.py",
+      "copy": "investment/portfolio.py",
+      "source_sha256": "944843d95875e26b4bfc8fab8bf9a2316168b866746f809a2ba1a9a428708661",
+      "copied_sha256": "6300b40bed3143d3cc3cad8f60d184a91a1d47a1e4d1fa661e67cda087d6c653",
+      "change": "Accept one to six tickers; formulas unchanged"
+    },
+    {
+      "source": "Project 2/market_data.py",
+      "copy": "investment/market_data.py",
+      "source_sha256": "2bbd5439180333cf93029eaa33bc985352a509aa3ada2d6f3cec749ce01f4175",
+      "copied_sha256": "2bbd5439180333cf93029eaa33bc985352a509aa3ada2d6f3cec749ce01f4175",
+      "change": "Unchanged"
+    },
+    {
+      "source": "Project 2/config.json",
+      "copy": "investment/config.json",
+      "source_sha256": "68e08dd79f6a97aedf9aec60bc113f45dcbf29acfeb8241a1cb8a81672291cda",
+      "copied_sha256": "68e08dd79f6a97aedf9aec60bc113f45dcbf29acfeb8241a1cb8a81672291cda",
+      "change": "Unchanged"
+    },
+    {
+      "source": "Project 2/sources/market/BIL.json",
+      "copy": "investment/sources/market/BIL.json",
+      "source_sha256": "859603ccdc19bee620bc71998bf1beea1697f933045ccef17acafff97e5a8edb",
+      "copied_sha256": "859603ccdc19bee620bc71998bf1beea1697f933045ccef17acafff97e5a8edb",
+      "change": "Unchanged"
+    },
+    {
+      "source": "Project 2/sources/market/IEF.json",
+      "copy": "investment/sources/market/IEF.json",
+      "source_sha256": "416ea565209ecea4a07e1aa2271d8fbd2bf22d2129f92df9e7d280817130221f",
+      "copied_sha256": "416ea565209ecea4a07e1aa2271d8fbd2bf22d2129f92df9e7d280817130221f",
+      "change": "Unchanged"
+    },
+    {
+      "source": "Project 2/sources/market/prices.csv",
+      "copy": "investment/sources/market/prices.csv",
+      "source_sha256": "6a718fdae8a7c1eb4fe475a6eb6992aa0e3d8ad09db0f70f6c1c924b6af5cb47",
+      "copied_sha256": "6a718fdae8a7c1eb4fe475a6eb6992aa0e3d8ad09db0f70f6c1c924b6af5cb47",
+      "change": "Unchanged"
+    },
+    {
+      "source": "Project 2/sources/market/DGS3MO.csv",
+      "copy": "investment/sources/market/DGS3MO.csv",
+      "source_sha256": "a79816524cceebae9a6f1569486959de85c406cfcfa2c87446c6dba7f6e1cf13",
+      "copied_sha256": "a79816524cceebae9a6f1569486959de85c406cfcfa2c87446c6dba7f6e1cf13",
+      "change": "Unchanged"
+    },
+    {
+      "source": "Project 2/sources/market/manifest.json",
+      "copy": "investment/sources/market/manifest.json",
+      "source_sha256": "a6bcd829d8f3509663d3bd5efa74c06e9a80c97553b84d8b72846266de922100",
+      "copied_sha256": "a6bcd829d8f3509663d3bd5efa74c06e9a80c97553b84d8b72846266de922100",
+      "change": "Unchanged"
+    },
+    {
+      "source": "Project 2/sources/market/VTI.json",
+      "copy": "investment/sources/market/VTI.json",
+      "source_sha256": "50a983725f269364ad66d1d91d4f720159a2f940d9d5cd6b59d9bea3a9387420",
+      "copied_sha256": "50a983725f269364ad66d1d91d4f720159a2f940d9d5cd6b59d9bea3a9387420",
+      "change": "Unchanged"
+    },
+    {
+      "source": "Project 2/sources/market/LQD.json",
+      "copy": "investment/sources/market/LQD.json",
+      "source_sha256": "b4e1c23b4b6bd257e1b4503f72dda79b95b3d88db60903b01acfe9c3a3ab6463",
+      "copied_sha256": "b4e1c23b4b6bd257e1b4503f72dda79b95b3d88db60903b01acfe9c3a3ab6463",
+      "change": "Unchanged"
+    },
+    {
+      "source": "Project 2/sec_facts.py",
+      "copy": "company_facts.py",
+      "source_sha256": "05dc2b1b3230b9d9ca56af3f5b89093d0263ac9ab157e1826cb59b490a63e0e0",
+      "copied_sha256": "05dc2b1b3230b9d9ca56af3f5b89093d0263ac9ab157e1826cb59b490a63e0e0",
+      "change": "Unchanged"
+    },
+    {
+      "source": "Project 2/sources/NVDA-companyfacts.json",
+      "copy": "sources/NVDA-companyfacts.json",
+      "source_sha256": "19ef503a5770f5660964b3c3aea6937579d9b359da344afe6a9adf59c63d26ff",
+      "copied_sha256": "19ef503a5770f5660964b3c3aea6937579d9b359da344afe6a9adf59c63d26ff",
+      "change": "Unchanged"
+    },
+    {
+      "source": "Project 2/sources/NVDA-tickers.json",
+      "copy": "sources/NVDA-tickers.json",
+      "source_sha256": "7aecfc123ae392e6ed017effca46f815bf221d77875e597bb495b3d9625dc5df",
+      "copied_sha256": "7aecfc123ae392e6ed017effca46f815bf221d77875e597bb495b3d9625dc5df",
+      "change": "Unchanged"
+    },
+    {
+      "source": "Project 2/sources/NVDA-manifest.json",
+      "copy": "sources/NVDA-manifest.json",
+      "source_sha256": "03f0afc581627f0273b9bb5f6c48bed5005168e2296a7cdbad1f1fbfe893ea80",
+      "copied_sha256": "03f0afc581627f0273b9bb5f6c48bed5005168e2296a7cdbad1f1fbfe893ea80",
+      "change": "Unchanged"
+    }
+  ]
+}

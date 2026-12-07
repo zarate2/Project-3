@@ -1,0 +1,23 @@
+Command: ../Lab 15/.venv/bin/python -m unittest discover -s tests -v
+Date: 2026-12-06
+Scope: development verification; network responses are mocked or retained, not live API validation.
+
+test_all_workspaces_and_edits (test_system.InterfaceTests) ... 2026-12-06 22:06:26.987 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_ai_call_request_and_response_guard (test_system.SystemTests) ... ok
+test_ai_guard_context_and_hold (test_system.SystemTests) ... ok
+test_custom_portfolio_matches_original (test_system.SystemTests) ... ok
+test_infeasible_core_and_invalid_policy (test_system.SystemTests) ... ok
+test_material_bridge_known_answer_and_funding (test_system.SystemTests) ... ok
+test_preserved_corporate_logic (test_system.SystemTests) ... ok
+test_preserved_portfolio_and_independent_math (test_system.SystemTests) ... ok
+test_price_parser_and_missing_data (test_system.SystemTests) ... ok
+test_shared_failure_propagation_and_recovery (test_system.SystemTests) ... ok
+test_source_integrity (test_system.SystemTests) ... ok
+test_standalone_offline_run (test_system.SystemTests) ... ok
+test_watchlist_persistence_and_screen (test_system.SystemTests) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 3.559s
+
+OK

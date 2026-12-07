@@ -1,0 +1,187 @@
+{
+  "scope": "AI-assisted development diagnostic, not student locked record",
+  "base": {
+    "policy": {
+      "requested_weight": 0.05,
+      "position_cap": 0.1,
+      "loss_budget": 0.01,
+      "reference_price": 350.55,
+      "reference_date": "2025-12-31",
+      "valuation_date": "2025-12-31"
+    },
+    "valid": true,
+    "errors": [],
+    "stress_value_per_share": 267.4763089002433,
+    "scenario_loss_fraction": 0.23698100442092918,
+    "max_elv_weight": 0.04219747495979826,
+    "requested_scenario_loss": 0.011849050221046459,
+    "candidate_scenario_loss": 0.01,
+    "illustrative_weights": {
+      "BIL": 0.33523088376407056,
+      "IEF": 0.0,
+      "LQD": 0.0,
+      "VTI": 0.6225716412761311,
+      "ELV": 0.04219747495979826
+    },
+    "funding": "Scale all ETF core weights proportionately to fund ELV.",
+    "combined_return": null,
+    "combined_volatility": null,
+    "capital_authorized": 0,
+    "action": "HOLD integrated recommendation pending AI evidence review; sizing below is a diagnostic only.",
+    "system_verdict": "DEFER",
+    "ai_gate": "PENDING",
+    "review_reasons": [
+      "Required AI evidence review is pending or on hold.",
+      "Corporate valuation and ETF estimation dates differ; this is a historical illustration.",
+      "Combined ELV/ETF returns, covariance, costs, and liquidity have not been validated.",
+      "Insurer distributable capital and the final mandate require human review."
+    ],
+    "scope": "Hypothetical exposure budget; scenario loss is not a maximum loss or a probability.",
+    "reversal_triggers": [
+      "Refresh/align source dates before a current decision.",
+      "Validate extended-portfolio risk, costs and liquidity.",
+      "Resolve AI challenges and document personal review.",
+      "Recompute or stop on corporate-check, source-integrity or mandate failure."
+    ]
+  },
+  "cash_failure": {
+    "failed_checks": [
+      {
+        "name": "2026 balance sheet",
+        "gap": -100.00000000000728,
+        "tolerance": 1e-06,
+        "pass": false
+      },
+      {
+        "name": "2026 cash flow ties to cash",
+        "gap": -99.99999999999909,
+        "tolerance": 1e-06,
+        "pass": false
+      }
+    ],
+    "integration": {
+      "policy": {
+        "requested_weight": 0.05,
+        "position_cap": 0.1,
+        "loss_budget": 0.01,
+        "reference_price": 350.55,
+        "reference_date": "2025-12-31",
+        "valuation_date": "2025-12-31"
+      },
+      "valid": false,
+      "errors": [
+        "Corporate accounting/liquidity checks failed; valuation cannot cross the bridge."
+      ],
+      "stress_value_per_share": null,
+      "scenario_loss_fraction": null,
+      "max_elv_weight": null,
+      "requested_scenario_loss": null,
+      "candidate_scenario_loss": null,
+      "illustrative_weights": null,
+      "funding": "Scale all ETF core weights proportionately to fund ELV.",
+      "combined_return": null,
+      "combined_volatility": null,
+      "capital_authorized": 0,
+      "action": "WITHHOLD integrated sizing: Corporate accounting/liquidity checks failed; valuation cannot cross the bridge.",
+      "system_verdict": "REVISE",
+      "ai_gate": "PENDING",
+      "review_reasons": [
+        "Required AI evidence review is pending or on hold.",
+        "Corporate valuation and ETF estimation dates differ; this is a historical illustration.",
+        "Combined ELV/ETF returns, covariance, costs, and liquidity have not been validated.",
+        "Insurer distributable capital and the final mandate require human review."
+      ],
+      "scope": "Hypothetical exposure budget; scenario loss is not a maximum loss or a probability.",
+      "reversal_triggers": [
+        "Refresh/align source dates before a current decision.",
+        "Validate extended-portfolio risk, costs and liquidity.",
+        "Resolve AI challenges and document personal review.",
+        "Recompute or stop on corporate-check, source-integrity or mandate failure."
+      ]
+    }
+  },
+  "date_failure": {
+    "policy": {
+      "requested_weight": 0.05,
+      "position_cap": 0.1,
+      "loss_budget": 0.01,
+      "reference_price": 350.55,
+      "reference_date": "2026-11-23",
+      "valuation_date": "2025-12-31"
+    },
+    "valid": false,
+    "errors": [
+      "Shared valuation/reference dates disagree with the corporate model."
+    ],
+    "stress_value_per_share": null,
+    "scenario_loss_fraction": null,
+    "max_elv_weight": null,
+    "requested_scenario_loss": null,
+    "candidate_scenario_loss": null,
+    "illustrative_weights": null,
+    "funding": "Scale all ETF core weights proportionately to fund ELV.",
+    "combined_return": null,
+    "combined_volatility": null,
+    "capital_authorized": 0,
+    "action": "WITHHOLD integrated sizing: Shared valuation/reference dates disagree with the corporate model.",
+    "system_verdict": "REVISE",
+    "ai_gate": "PENDING",
+    "review_reasons": [
+      "Required AI evidence review is pending or on hold.",
+      "Corporate valuation and ETF estimation dates differ; this is a historical illustration.",
+      "Combined ELV/ETF returns, covariance, costs, and liquidity have not been validated.",
+      "Insurer distributable capital and the final mandate require human review."
+    ],
+    "scope": "Hypothetical exposure budget; scenario loss is not a maximum loss or a probability.",
+    "reversal_triggers": [
+      "Refresh/align source dates before a current decision.",
+      "Validate extended-portfolio risk, costs and liquidity.",
+      "Resolve AI challenges and document personal review.",
+      "Recompute or stop on corporate-check, source-integrity or mandate failure."
+    ]
+  },
+  "restored": {
+    "policy": {
+      "requested_weight": 0.05,
+      "position_cap": 0.1,
+      "loss_budget": 0.01,
+      "reference_price": 350.55,
+      "reference_date": "2025-12-31",
+      "valuation_date": "2025-12-31"
+    },
+    "valid": true,
+    "errors": [],
+    "stress_value_per_share": 267.4763089002433,
+    "scenario_loss_fraction": 0.23698100442092918,
+    "max_elv_weight": 0.04219747495979826,
+    "requested_scenario_loss": 0.011849050221046459,
+    "candidate_scenario_loss": 0.01,
+    "illustrative_weights": {
+      "BIL": 0.33523088376407056,
+      "IEF": 0.0,
+      "LQD": 0.0,
+      "VTI": 0.6225716412761311,
+      "ELV": 0.04219747495979826
+    },
+    "funding": "Scale all ETF core weights proportionately to fund ELV.",
+    "combined_return": null,
+    "combined_volatility": null,
+    "capital_authorized": 0,
+    "action": "HOLD integrated recommendation pending AI evidence review; sizing below is a diagnostic only.",
+    "system_verdict": "DEFER",
+    "ai_gate": "PENDING",
+    "review_reasons": [
+      "Required AI evidence review is pending or on hold.",
+      "Corporate valuation and ETF estimation dates differ; this is a historical illustration.",
+      "Combined ELV/ETF returns, covariance, costs, and liquidity have not been validated.",
+      "Insurer distributable capital and the final mandate require human review."
+    ],
+    "scope": "Hypothetical exposure budget; scenario loss is not a maximum loss or a probability.",
+    "reversal_triggers": [
+      "Refresh/align source dates before a current decision.",
+      "Validate extended-portfolio risk, costs and liquidity.",
+      "Resolve AI challenges and document personal review.",
+      "Recompute or stop on corporate-check, source-integrity or mandate failure."
+    ]
+  }
+}
