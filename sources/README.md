@@ -13,4 +13,4 @@ The [course student checklist](https://raw.githubusercontent.com/CinderZhang/FIN
 
 Implementation reference: [Purdue GenAI Studio API guide](https://docs.rcac.purdue.edu/services/genai/api/), checked December 6, 2026. It describes account/key/model prerequisites and the chat-completions and models endpoints. Account-specific model availability still needs checking.
 
-The student confirmed the deadline on December 6: **December 10, 2026, at 11:59 p.m. EST (UTC−05:00)**. Filename prefix, grader access identity, current rubric/tier guidance, and any further instructor rulings remain pending. The original supplied briefs remain unchanged.
+I confirmed the deadline on December 6: **December 10, 2026, at 11:59 p.m. EST (UTC−05:00)**. Filename prefix, grader access identity, current rubric/tier guidance, and any further instructor rulings remain pending. The original supplied briefs remain unchanged.

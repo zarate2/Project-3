@@ -1,6 +1,6 @@
 {
   "version": "0.1.0",
-  "generated_utc": "2026-12-07T03:06:26.562714+00:00",
+  "generated_utc": "2026-12-10T20:47:32.485885+00:00",
   "corporate": {
     "inputs": {
       "growth": 3.0,
@@ -1272,6 +1272,7 @@
       ],
       "return_premium": 0.04,
       "additional_annual_cost": 0.0025,
+      "return_buffer": 0.01,
       "volatility_limit": 0.12,
       "equity_weight_limit": 1.0,
       "window_months": 60,
@@ -1302,6 +1303,26 @@
       "decision_date": "2026-11-23"
     },
     "net_return_target": 0.0834,
+    "buffer_target": 0.0934,
+    "buffer_status": "FAIL \u2014 historical cushion below policy buffer",
+    "holdout_validation": {
+      "status": "PASS",
+      "selection_window_months": 60,
+      "holdout_window_months": 60,
+      "selected_weights": [
+        0.35,
+        0.0,
+        0.0,
+        0.65
+      ],
+      "net_return": 0.12240597638027491,
+      "volatility": 0.10243891454717136,
+      "first_return_month": "2016-11-01",
+      "last_return_month": "2021-10-01",
+      "meets_target": true,
+      "meets_volatility_limit": true,
+      "reason": "The current lowest-risk grid weights were evaluated on the earlier retained monthly-return window."
+    },
     "estimate": {
       "sleeves": [
         {
@@ -1370,6 +1391,9 @@
         "volatility": 0.07538135173318147,
         "gross_return": 0.03456397475073971,
         "net_return": 0.03206397475073971,
+        "buffer_target": 0.0934,
+        "buffer_margin": -0.06133602524926029,
+        "buffer_verdict": "FAIL \u2014 historical cushion below policy buffer",
         "rules": {
           "Fully invested and long-only": "PASS",
           "Net return proxy >= Treasury rate + premium": "FAIL",
@@ -1392,6 +1416,9 @@
         "volatility": 0.01337106891030186,
         "gross_return": 0.034468219155978294,
         "net_return": 0.03196821915597829,
+        "buffer_target": 0.0934,
+        "buffer_margin": -0.061431780844021705,
+        "buffer_verdict": "FAIL \u2014 historical cushion below policy buffer",
         "rules": {
           "Fully invested and long-only": "PASS",
           "Net return proxy >= Treasury rate + premium": "FAIL",
@@ -1414,6 +1441,9 @@
         "volatility": 0.11981960010983875,
         "gross_return": 0.06693312868110453,
         "net_return": 0.06443312868110453,
+        "buffer_target": 0.0934,
+        "buffer_margin": -0.02896687131889547,
+        "buffer_verdict": "FAIL \u2014 historical cushion below policy buffer",
         "rules": {
           "Fully invested and long-only": "PASS",
           "Net return proxy >= Treasury rate + premium": "FAIL",
@@ -1436,6 +1466,9 @@
         "volatility": 0.1028115959860662,
         "gross_return": 0.0885864727192033,
         "net_return": 0.08608647271920329,
+        "buffer_target": 0.0934,
+        "buffer_margin": -0.0073135272807967056,
+        "buffer_verdict": "FAIL \u2014 historical cushion below policy buffer",
         "rules": {
           "Fully invested and long-only": "PASS",
           "Net return proxy >= Treasury rate + premium": "PASS",
@@ -1457,6 +1490,9 @@
       "volatility": 0.11843745518055378,
       "gross_return": 0.09657338173278555,
       "net_return": 0.09407338173278555,
+      "buffer_target": 0.0934,
+      "buffer_margin": 0.0006733817327855551,
+      "buffer_verdict": "PASS",
       "rules": {
         "Fully invested and long-only": "PASS",
         "Net return proxy >= Treasury rate + premium": "PASS",
@@ -1468,11 +1504,12 @@
       "deployment_verdict": "FAIL \u2014 validation and review incomplete"
     },
     "status": "FEASIBLE",
-    "decision": "PILOT in paper research only, with 0% new capital authorized. Consider adoption only after the assumptions are reviewed and independent performance, costs, liquidity and implementation evidence support it.",
+    "decision": "PAPER RESEARCH ONLY; authorize 0% new capital. Reconsider only after the assumptions, durability buffer, holdout evidence, performance, costs, liquidity and implementation evidence are reviewed.",
     "deployment_gaps": [
       "student and committee review",
       "independent performance evaluation",
-      "observed costs, liquidity and implementation evidence"
+      "observed costs, liquidity and implementation evidence",
+      "Historical return cushion does not meet the sized durability buffer."
     ]
   },
   "integration": {
@@ -1509,7 +1546,8 @@
       "Required AI evidence review is pending or on hold.",
       "Corporate valuation and ETF estimation dates differ; this is a historical illustration.",
       "Combined ELV/ETF returns, covariance, costs, and liquidity have not been validated.",
-      "Insurer distributable capital and the final mandate require human review."
+      "Insurer distributable capital and the final mandate require human review.",
+      "The selected ETF core does not clear its sized return-durability buffer; the raw historical estimate is not a forward forecast."
     ],
     "scope": "Hypothetical exposure budget; scenario loss is not a maximum loss or a probability.",
     "reversal_triggers": [

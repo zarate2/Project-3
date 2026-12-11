@@ -65,6 +65,10 @@ def connect(current, downside, portfolio, policy=None, ai_gate='PENDING'):
         'Combined ELV/ETF returns, covariance, costs, and liquidity have not been validated.',
         'Insurer distributable capital and the final mandate require human review.',
     ])
+    if portfolio.get('buffer_status') != 'PASS':
+        review_reasons.append('The selected ETF core does not clear its sized return-durability buffer; the raw historical estimate is not a forward forecast.')
+    if portfolio.get('holdout_validation', {}).get('status') != 'PASS':
+        review_reasons.append('The selected ETF core does not pass the earlier-period holdout check, or a separate holdout is unavailable.')
     if not errors and ai_gate != 'REVIEWED':
         action = 'HOLD integrated recommendation pending AI evidence review; sizing below is a diagnostic only.'
     return {'policy': p, 'valid': not errors, 'errors': errors, 'stress_value_per_share': stress_value,

@@ -1,16 +1,18 @@
 """Constrained U.S. portfolio screen using a dated Treasury reference."""
 from copy import deepcopy
 from math import fsum, isfinite
+from io import StringIO
+import csv
 import json
 from pathlib import Path
 from . import portfolio as p
 from .market_data import read_market
 
 ROOT = Path(__file__).resolve().parent
-ANNOUNCEMENT = ('AI disclosure: OpenAI Codex assisted with implementation, testing and drafting. '
-                'Student ownership confirmation is pending.\n\nFor education, not investment advice.')
-DECISION = ('PILOT in paper research only, with 0% new capital authorized. Consider adoption only after '
-            'the assumptions are reviewed and independent performance, costs, liquidity and implementation evidence support it.')
+ANNOUNCEMENT = ('AI disclosure: OpenAI GPT-6 through Codex assisted with implementation, testing and drafting. '
+                'I own the analysis and decision.\n\nFor education, not investment advice.')
+DECISION = ('PAPER RESEARCH ONLY; authorize 0% new capital. Reconsider only after the assumptions, '
+            'durability buffer, holdout evidence, performance, costs, liquidity and implementation evidence are reviewed.')
 REJECT = 'REJECT this scenario: no feasible allocation meets the return target and risk limits; do not relax the rules automatically.'
 DEPLOYMENT_GAPS = ['student and committee review', 'independent performance evaluation',
                    'observed costs, liquidity and implementation evidence']
@@ -20,10 +22,28 @@ def load_config():
     return json.loads((ROOT / 'config.json').read_text())
 
 
+def with_defaults(config=None):
+    """Merge a saved/older portfolio config with the current mandate defaults.
+
+    The Streamlit app keeps settings in session state across code reloads, and
+    exported settings can outlive a model revision.  Adding a new policy input
+    must therefore be backward compatible at the boundary while validation
+    remains strict after the merge.
+    """
+    defaults = load_config()
+    if config is None:
+        return defaults
+    if not isinstance(config, dict):
+        raise ValueError('Portfolio config must be a JSON object.')
+    merged = deepcopy(defaults)
+    merged.update(config)
+    return merged
+
+
 def validate_config(c):
     if c['tickers'] != ['BIL', 'IEF', 'LQD', 'VTI']:
         raise ValueError('Universe must be BIL, IEF, LQD, VTI; do not relabel other source data.')
-    for key in ('return_premium', 'additional_annual_cost', 'volatility_limit', 'equity_weight_limit'):
+    for key in ('return_premium', 'additional_annual_cost', 'return_buffer', 'volatility_limit', 'equity_weight_limit'):
         value = c[key]
         if isinstance(value, bool) or not isinstance(value, (int, float)) or not isfinite(value) or not 0 <= value <= 1:
             raise ValueError(key + ' must be a finite decimal rate between zero and one.')
@@ -49,6 +69,9 @@ def evaluate(weights, sleeves, covariance, config, target):
     row.pop('reserve')
     row.pop('meets_objective')
     row['net_return'] = row['gross_return'] - config['additional_annual_cost']
+    row['buffer_target'] = target + config['return_buffer']
+    row['buffer_margin'] = row['net_return'] - row['buffer_target']
+    row['buffer_verdict'] = 'PASS' if row['buffer_margin'] >= -1e-12 else 'FAIL — historical cushion below policy buffer'
     rules = {
         'Fully invested and long-only': abs(fsum(weights)-1) <= 1e-12 and min(weights) >= 0,
         'Net return proxy >= Treasury rate + premium': row['net_return'] + 1e-12 >= target,
@@ -63,7 +86,7 @@ def evaluate(weights, sleeves, covariance, config, target):
 
 
 def calculate(config=None):
-    c = deepcopy(load_config() if config is None else config)
+    c = with_defaults(config)
     validate_config(c)
     prices, signal, source = read_market(c['decision_date'], c['window_months'])
     target = signal['rate'] + c['return_premium']
@@ -87,10 +110,42 @@ def calculate(config=None):
         if not row['failed_rules'] and (best is None or row['volatility'] < best['volatility'] - 1e-12):
             best = row
     rows['Constrained portfolio'] = best
+    full_window = min(120, max(c['window_months'] * 2, c['window_months']))
+    holdout_months = full_window - c['window_months']
+    holdout = {'status': 'NOT AVAILABLE', 'selection_window_months': c['window_months'],
+               'holdout_window_months': holdout_months, 'selected_weights': None,
+               'net_return': None, 'volatility': None, 'first_return_month': None,
+               'last_return_month': None, 'reason': 'The retained history does not contain a separate earlier window.'}
+    if holdout_months >= 12:
+        full_prices, _, _ = read_market(c['decision_date'], full_window)
+        holdout_rows = list(csv.reader(StringIO(full_prices.getvalue())))
+        holdout_text = StringIO()
+        csv.writer(holdout_text).writerows(holdout_rows[:holdout_months + 2])
+        holdout_estimate = p.estimate_from_csv(StringIO(holdout_text.getvalue()))
+        holdout_sleeves = holdout_estimate['sleeves']
+        holdout_covariance = p.covariance_matrix(holdout_sleeves, holdout_estimate['correlations'])
+        holdout_row = None if best is None else evaluate(best['weights'], holdout_sleeves, holdout_covariance, c, target)
+        if holdout_row is not None:
+            holdout = {'status': 'PASS' if holdout_row['net_return'] + 1e-12 >= target and holdout_row['volatility'] <= c['volatility_limit'] + 1e-12 else 'FAIL',
+                       'selection_window_months': c['window_months'], 'holdout_window_months': holdout_months,
+                       'selected_weights': list(best['weights']), 'net_return': holdout_row['net_return'],
+                       'volatility': holdout_row['volatility'], 'first_return_month': holdout_estimate['first_return_month'],
+                       'last_return_month': holdout_estimate['last_return_month'],
+                       'meets_target': holdout_row['net_return'] + 1e-12 >= target,
+                       'meets_volatility_limit': holdout_row['volatility'] <= c['volatility_limit'] + 1e-12,
+                       'reason': 'The current lowest-risk grid weights were evaluated on the earlier retained monthly-return window.'}
+    buffer_status = 'NOT AVAILABLE' if best is None else best['buffer_verdict']
+    deployment_gaps = list(DEPLOYMENT_GAPS)
+    if buffer_status != 'PASS':
+        deployment_gaps.append('Historical return cushion does not meet the sized durability buffer.')
+    if holdout['status'] != 'PASS':
+        deployment_gaps.append('The selected weights do not yet pass the earlier-period holdout check.')
     return {'config': c, 'price_source': source, 'signal': signal, 'net_return_target': target,
+            'buffer_target': target + c['return_buffer'], 'buffer_status': buffer_status,
+            'holdout_validation': holdout,
             'estimate': estimate, 'portfolios': rows, 'best_within_risk': best_within_risk,
             'status': 'FEASIBLE' if best else 'STOP — no feasible 5-point allocation',
-            'decision': DECISION if best else REJECT, 'deployment_gaps': DEPLOYMENT_GAPS}
+            'decision': DECISION if best else REJECT, 'deployment_gaps': deployment_gaps}
 
 
 def stress_suite(config=None):

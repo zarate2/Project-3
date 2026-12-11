@@ -11,6 +11,7 @@ import company_facts
 import custom_portfolio
 import generic_valuation
 import integration
+import monte_carlo
 import research_ui
 import watchlist
 from run import render
@@ -19,14 +20,19 @@ st.set_page_config(page_title='Capstone | Company to portfolio', page_icon='📊
 st.title('Company to portfolio')
 st.caption('Company research · U.S. ETF portfolio construction · integrated committee review')
 st.caption('AI: OpenAI GPT-6 through Codex assisted development and drafting. Purdue GenAI review runs only when requested. '
-           'Student ownership confirmation is pending. For education, not investment advice.')
+           'I own the analysis and decision. For education, not investment advice.')
 
 for key, default in [('corporate_inputs', corporate.BASE), ('portfolio_config', investment.load_config()), ('policy', integration.POLICY)]:
     if key not in st.session_state:
         st.session_state[key] = deepcopy(default)
+    elif key == 'portfolio_config':
+        # Streamlit sessions survive source reloads.  Merge the current
+        # mandate defaults so a session created before a newly added setting
+        # (such as return_buffer) does not stop every workspace.
+        st.session_state[key] = investment.with_defaults(st.session_state[key])
 
 with st.sidebar:
-    page = st.radio('Workspace', ['Committee overview', 'Ticker research', 'Corporate analysis', 'Portfolio construction', 'Watchlist & portfolio', 'Integration & risk', 'AI evidence review', 'Reports & validation'])
+    page = st.radio('Workspace', ['Committee overview', 'Ticker research', 'Corporate analysis', 'Portfolio construction', 'Watchlist & portfolio', 'Monte Carlo simulation', 'Integration & risk', 'AI evidence review', 'Reports & validation'])
     st.caption('Version '+integration.VERSION+' · retained historical data · no trades')
     if st.button('Reset all financial assumptions'):
         for key in list(st.session_state):
@@ -323,6 +329,7 @@ if page == 'Portfolio construction':
         changed=deepcopy(config)
         fields=[('return_premium','Target above Treasury (percentage points)',0.,20.,.5),
                 ('additional_annual_cost','Additional annual cost (%)',0.,5.,.25),
+                ('return_buffer','Sized durability buffer (percentage points)',0.,10.,.25),
                 ('volatility_limit','Annual volatility ceiling (%)',0.,100.,1.),
                 ('equity_weight_limit','Maximum VTI allocation (%)',0.,100.,5.),
                 ('equity_return_shift','VTI return estimate shift (percentage points)',-50.,50.,.5)]
@@ -367,7 +374,12 @@ try:
 except (ValueError, OSError, KeyError) as exc:
     st.error('STOP: '+str(exc))
     st.stop()
-context=ai_review.context_for(report)
+saved_custom=st.session_state.get('custom_result')
+saved_monte_carlo=st.session_state.get('monte_carlo_result')
+context=ai_review.context_for(
+    report,
+    saved_custom.get('result') if isinstance(saved_custom,dict) else None,
+    saved_monte_carlo.get('result') if isinstance(saved_monte_carlo,dict) else None)
 artifact=st.session_state.get('ai_artifact')
 gate=ai_review.effective_gate(artifact,context,st.session_state.get('human_disposition',''),st.session_state.get('human_notes',''))
 report['integration']=integration.connect(report['corporate'],report['corporate_downside'],report['portfolio'],st.session_state.policy,gate)
@@ -444,6 +456,9 @@ elif page == 'Corporate analysis':
 
 elif page == 'Portfolio construction':
     st.info(pf['decision'])
+    st.caption(f"Raw historical target: {pf['net_return_target']:.2%}. Sized durability-buffer target: {pf['buffer_target']:.2%}. The buffer is a policy margin, not a forward return forecast.")
+    if pf['buffer_status'] != 'PASS':
+        st.warning('The selected portfolio does not clear the sized durability buffer; its raw historical estimate is not a robust forward-return claim.')
     st.dataframe(investment.table_rows(pf),hide_index=True,width='stretch')
     mix=pf['portfolios']['Constrained portfolio']
     if mix:
@@ -469,6 +484,13 @@ elif page == 'Portfolio construction':
             st.dataframe([{'Rule':k,'Result':v} for k,v in best['rules'].items()],hide_index=True,width='stretch')
         else:
             st.warning('No allocation satisfies the risk constraints; review the limits before changing the target.')
+    holdout=pf['holdout_validation']
+    st.subheader('Earlier-period holdout check')
+    st.caption('The selected current-window weights are evaluated on the earlier retained monthly-return window. This is a diagnostic holdout, not proof of future performance.')
+    st.dataframe([{'Status':holdout['status'],'Selection window':holdout['selection_window_months'],
+                   'Holdout window':holdout['holdout_window_months'],'Net return':None if holdout['net_return'] is None else f"{holdout['net_return']:.2%}",
+                   'Volatility':None if holdout['volatility'] is None else f"{holdout['volatility']:.2%}",
+                   'First return month':holdout['first_return_month'] or '—','Last return month':holdout['last_return_month'] or '—'}],hide_index=True,width='stretch')
     with st.expander('Treasury signal and source integrity'):
         signal=pf['signal']; source=pf['price_source']
         st.subheader('Treasury signal')
@@ -498,6 +520,64 @@ elif page == 'Portfolio construction':
         st.dataframe(rows,hide_index=True,width='stretch')
     st.warning('Seven-year planning horizon, no scheduled withdrawals. Historical arithmetic estimates are not a seven-year forecast or out-of-sample validation. Rebalancing, taxes, liquidity and actual costs are not established.')
 
+elif page == 'Monte Carlo simulation':
+    st.header('Monte Carlo simulation')
+    st.caption('Historical monthly bootstrap for the saved “Lowest risk on 10-point grid” portfolio. This is a scenario distribution, not a forecast or probability of investment success.')
+    cached_portfolio=st.session_state.get('custom_result')
+    portfolio_result=cached_portfolio.get('result') if isinstance(cached_portfolio,dict) else None
+    if not portfolio_result:
+        st.info('Run “Test portfolio” in Watchlist & portfolio first. The simulation uses that exact price history and its lowest-risk 10-point-grid result.')
+    else:
+        grid_result=portfolio_result.get('comparisons',{}).get('Lowest risk on 10-point grid')
+        if grid_result is None:
+            st.warning('The saved portfolio test has no feasible lowest-risk 10-point-grid portfolio. Monte Carlo is withheld.')
+        else:
+            tickers=portfolio_result['tickers']
+            weights=grid_result['weights']
+            policy=portfolio_result.get('policy',{})
+            st.subheader('Portfolio being simulated')
+            st.dataframe([{'Asset':ticker,'Weight':f'{weight:.1%}'} for ticker,weight in zip(tickers,weights)],hide_index=True,width='stretch')
+            metric_cols=st.columns(4)
+            metric_cols[0].metric('Historical net estimate',f"{grid_result['net_return']:.2%}")
+            metric_cols[1].metric('Historical volatility',f"{grid_result['volatility']:.2%}")
+            metric_cols[2].metric('Return target',f"{policy.get('target',0.08):.2%}")
+            metric_cols[3].metric('Monthly observations',str(portfolio_result['estimate']['observations']))
+            with st.form('monte_carlo_form'):
+                cols=st.columns(4)
+                simulations=cols[0].number_input('Simulations',100,100000,5000,100,key='mc_simulations')
+                horizon=cols[1].number_input('Horizon (years)',1,50,7,1,key='mc_horizon')
+                annual_cost=cols[2].number_input('Annual cost (%)',0.,100.,float(policy.get('cost',.0025)*100),.05,key='mc_cost')/100
+                seed=cols[3].number_input('Random seed',0,2_147_483_647,42,1,key='mc_seed')
+                submitted=st.form_submit_button('Run Monte Carlo simulation')
+            signature=monte_carlo_signature=(portfolio_result.get('price_csv_sha256'),tuple(weights),int(simulations),int(horizon),annual_cost,int(seed),policy.get('target',.08))
+            if submitted:
+                try:
+                    simulation=monte_carlo.simulate(portfolio_result['selected_price_csv'],weights,int(simulations),int(horizon),annual_cost,policy.get('target',.08),int(seed))
+                    st.session_state.monte_carlo_result={'signature':monte_carlo_signature,'result':simulation}
+                except ValueError as exc:
+                    st.session_state.pop('monte_carlo_result',None)
+                    st.error(str(exc))
+            cached_simulation=st.session_state.get('monte_carlo_result')
+            if cached_simulation and cached_simulation.get('signature')==monte_carlo_signature:
+                simulation=cached_simulation['result']
+                st.subheader('Simulation results')
+                result_cols=st.columns(5)
+                result_cols[0].metric('Simulations',str(simulation['simulations']))
+                result_cols[1].metric('Median annualized return',f"{simulation['annualized_return']['p50']:.2%}")
+                result_cols[2].metric('5th percentile return',f"{simulation['annualized_return']['p5']:.2%}")
+                result_cols[3].metric('95th percentile return',f"{simulation['annualized_return']['p95']:.2%}")
+                result_cols[4].metric('Probability of loss',f"{simulation['probability_of_loss']:.1%}")
+                st.dataframe([{'Statistic':'Terminal value per $1','5th percentile':simulation['terminal_value']['p5'],'Median':simulation['terminal_value']['p50'],'95th percentile':simulation['terminal_value']['p95']},
+                              {'Statistic':'Annualized return','5th percentile':simulation['annualized_return']['p5'],'Median':simulation['annualized_return']['p50'],'95th percentile':simulation['annualized_return']['p95']}],hide_index=True,width='stretch')
+                st.dataframe(monte_carlo.distribution_rows(simulation),hide_index=True,width='stretch')
+                st.bar_chart({'Annualized return range':[row['Annualized return range'] for row in simulation['histogram']],
+                             'Simulations':[row['Simulations'] for row in simulation['histogram']]},x='Annualized return range',y='Simulations')
+                st.write(f"Probability of meeting the {simulation['target_return']:.2%} annual target: **{simulation['probability_meet_target']:.1%}**")
+                st.caption('The model samples complete historical monthly return rows with replacement, preserving the observed cross-asset co-movement. It applies the selected weights each month and does not model transaction costs beyond the annual input, taxes, liquidity, changing correlations, or a maximum loss.')
+                st.download_button('Save Monte Carlo results',json.dumps(simulation,indent=2),'monte-carlo-results.json','application/json')
+            elif cached_simulation:
+                st.info('Simulation settings changed. Run the simulation again to update the result.')
+
 elif page == 'Integration & risk':
     show_bridge()
     st.subheader('Position-limit calculation')
@@ -518,7 +598,7 @@ elif page == 'AI evidence review':
     if st.session_state.pop('clear_genai_key',False):
         st.session_state.genai_session_key=''
     st.header('Interpret the evidence behind the assumptions')
-    st.write('Purdue GenAI compares the assumptions with retained analyst notes. A valid quote proves source matching, not that the interpretation is correct. Personal review and primary-source validation remain necessary.')
+    st.write('Purdue GenAI compares ELV, the core portfolio, and any saved custom 10-point-grid or Monte Carlo results with retained analyst notes. A valid quote proves source matching, not that the interpretation is correct. Personal review and primary-source validation remain necessary.')
     st.caption('No automatic AI calls. This page sends only the displayed evidence and model context when you press Run.')
     with st.expander('Exact evidence and prompt'):
         st.json(context['evidence']);st.code(ai_review.make_prompt(context))

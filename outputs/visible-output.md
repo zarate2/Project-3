@@ -1,8 +1,8 @@
 # Capstone — executed development output
 
-OpenAI GPT-6 through Codex assisted implementation, checks and drafting. This offline development run predates the account-backed Purdue request and therefore records `ai_gate: PENDING`; the later saved Purdue artifact has `guard: PASS` and `gate: HOLD`, with one qualified student review. Final ownership confirmation is pending. For education, not investment advice.
+OpenAI GPT-6 through Codex assisted implementation, checks and drafting. Runtime AI gate: PENDING. This offline command intentionally makes no AI call and does not load the retained Purdue artifact. I own the analysis and decision. For education, not investment advice.
 
-Generated UTC: 2026-12-07T03:06:26.562714+00:00; version 0.1.0
+Generated UTC: 2026-12-10T20:47:32.485885+00:00; version 0.1.0
 
 **Action:** HOLD integrated recommendation pending AI evidence review; sizing below is a diagnostic only.
 
@@ -43,6 +43,30 @@ ETF decision date: 2026-11-23; Treasury 4.34%; target 8.34%; 60 monthly returns 
 | 60/40 benchmark | 0.00% / 20.00% / 20.00% / 60.00% | 6.69% | 6.44% | 11.98% | FAIL: Net return proxy >= Treasury rate + premium | FAIL — validation and review incomplete |
 | Constrained portfolio | 35.00% / 0.00% / 0.00% / 65.00% | 8.86% | 8.61% | 10.28% | PASS | FAIL — validation and review incomplete |
 
+Return durability diagnostics: raw target 8.34%; sized buffer target 9.34%; buffer status FAIL — historical cushion below policy buffer; earlier holdout status PASS.
+
+Holdout details:
+```json
+{
+  "status": "PASS",
+  "selection_window_months": 60,
+  "holdout_window_months": 60,
+  "selected_weights": [
+    0.35,
+    0.0,
+    0.0,
+    0.65
+  ],
+  "net_return": 0.12240597638027491,
+  "volatility": 0.10243891454717136,
+  "first_return_month": "2016-11-01",
+  "last_return_month": "2021-10-01",
+  "meets_target": true,
+  "meets_volatility_limit": true,
+  "reason": "The current lowest-risk grid weights were evaluated on the earlier retained monthly-return window."
+}
+```
+
 Portfolio settings:
 ```json
 {
@@ -65,6 +89,7 @@ Portfolio settings:
   ],
   "return_premium": 0.04,
   "additional_annual_cost": 0.0025,
+  "return_buffer": 0.01,
   "volatility_limit": 0.12,
   "equity_weight_limit": 1.0,
   "window_months": 60,
@@ -111,7 +136,8 @@ The low/selected corporate valuation sets an ELV scenario loss; loss budget divi
     "Required AI evidence review is pending or on hold.",
     "Corporate valuation and ETF estimation dates differ; this is a historical illustration.",
     "Combined ELV/ETF returns, covariance, costs, and liquidity have not been validated.",
-    "Insurer distributable capital and the final mandate require human review."
+    "Insurer distributable capital and the final mandate require human review.",
+    "The selected ETF core does not clear its sized return-durability buffer; the raw historical estimate is not a forward forecast."
   ],
   "scope": "Hypothetical exposure budget; scenario loss is not a maximum loss or a probability.",
   "reversal_triggers": [
@@ -129,9 +155,10 @@ The low/selected corporate valuation sets an ELV scenario loss; loss budget divi
 - Corporate valuation and ETF estimation dates differ; this is a historical illustration.
 - Combined ELV/ETF returns, covariance, costs, and liquidity have not been validated.
 - Insurer distributable capital and the final mandate require human review.
+- The selected ETF core does not clear its sized return-durability buffer; the raw historical estimate is not a forward forecast.
 - Refresh/align source dates before a current decision.
 - Validate extended-portfolio risk, costs and liquidity.
 - Resolve AI challenges and document personal review.
 - Recompute or stop on corporate-check, source-integrity or mandate failure.
 
-Full inputs, linked statements, source metadata, checks and results: results.json. No combined return or volatility is claimed. This run is AI-assisted development evidence, not the student locked experiment.
+Full inputs, linked statements, source metadata, checks and results: results.json. No combined return or volatility is claimed. This run is AI-assisted development evidence, not my locked experiment.

@@ -1,0 +1,84 @@
+# Video 3 — Committee Presentation and Decision
+
+*Formatted from CapCut project 1210 (2) after generating and transcribing the captions. The 148 caption segments were combined into natural paragraphs. I preserved your off-script explanations of the live application, including the paper portfolio mix, the corporate-cash failure demonstration, the saved artifact recheck, and the decision memo. Capitalization, punctuation, filler words, and obvious CapCut recognition errors were cleaned up. Technical details that were missing or garbled in the captions were restored from `Capstone/docs/video-3-working-script.md`; verify the final wording against the recording before submission.*
+
+## Opening and recommendation — approximately 0:00 to 0:55
+
+Hi, my name is David Zarate, and this is Video 3 of my Capstone.
+
+My recommendation has two parts.
+
+First, hold the integrated investment recommendation. Authorize zero percent new capital and keep ELV as a paper scenario.
+
+Second, defer approval of this system for decision use. The application is useful for reproducible research, but the current evidence is not strong enough for a current capital-allocation decision.
+
+Those are different decisions. We can continue paper research while keeping real capital unauthorized.
+
+I used OpenAI GPT-6 through Codex to help build and test the system, and Purdue GenAI Studio to review retained evidence. The analysis is mine, and the final decision is mine. This is for education, not investment advice.
+
+The method boundary is also important. ELV is a regulated insurer, so the app keeps an FCFE and cost-of-equity model. That model does not prove statutory capital or cash distributable from regulated subsidiaries. FCFF and WACC belong to the older Project 1 requirement, not this Capstone requirement.
+
+## Live base output — approximately 0:55 to 2:15
+
+The ELV valuation is retrospective. The valuation date is December 31, 2025, and the filing was published afterward.
+
+The selected value is about 365 dollars per share. The low case is about 267 dollars. Compared with the historical reference price, that low case implies roughly 24 percent modeled downside.
+
+That is a scenario, not a probability forecast or current price target.
+
+The separate ETF information set produces a constrained mix of 35 percent BIL and 65 percent VTI. Its historical net estimate is 8.61 percent with 10.28 percent volatility against an 8.34 percent target.
+
+I added a one-point durability buffer, and the result does not clear that buffer. The earlier 60-month holdout passes the raw rules, but neither result proves future performance.
+
+The custom workflow can pass its lowest-risk ten-point-grid portfolio into a historical-bootstrap Monte Carlo. That tab shows conditional scenario ranges. It is not a forecast.
+
+## Why the company changes the portfolio decision — approximately 2:15 to 3:25
+
+The corporate analysis is load-bearing because it changes the possible position size.
+
+The policy allows a one-percent scenario loss from an ELV position. Dividing that budget by the roughly 24 percent modeled downside gives a diagnostic maximum weight of about 4.2 percent.
+
+A five-percent request would exceed the displayed loss budget. The app can show a proportional funding illustration, but it does not claim that the combined ELV and ETF mix has a validated return or volatility.
+
+On the screen, I can see the paper mix of Treasury-related ETFs together with ELV. That is an illustration of the proposed sizing, not a validated combined-portfolio result.
+
+So the system displays a defer verdict and authorizes zero capital.
+
+## Failure behavior and trust — approximately 3:25 to 4:20
+
+The system also tests failure, not just success.
+
+If the corporate cash bridge is inconsistent, the downstream position calculation is withheld. If the valuation and reference dates are incompatible, the bridge stops too. When the inputs are repaired, the calculation recovers.
+
+That is important because a polished number is not enough. A bad shared input should stop the investment conclusion.
+
+The development suite passed 17 tests, including the finance logic, integration sizing, custom portfolios, Monte Carlo, AI guards, buffer and holdout checks, all nine pages, and an isolated copy run.
+
+In the live walkthrough, I can demonstrate the corporate-cash failure and see that it does not pass. The application can also preserve the state as a saved file if needed, so the failure behavior can be inspected rather than hidden.
+
+## AI evidence and my review — approximately 4:20 to 5:35
+
+The AI component reviews the evidence behind the assumptions. It does not perform the deterministic valuation or issue a trading instruction.
+
+The Purdue review questioned whether consolidated cash proves statutory or distributable capital. It also questioned the treatment of investment income, recurring losses, tax normalization, depreciation and amortization, legal items, and the limited evidence for portfolio performance, liquidity, taxes, and implementation costs.
+
+The first response failed the presentation guard because it was inside a Markdown fence. I preserved it and revalidated it locally. The format issue was fixed, but the recommendation remained on hold because the findings still contained challenges and uncertainty.
+
+My own review qualified the investment-income assumption. The arithmetic is visible, but the economic interpretation is not fully proven. I need better cash-conversion and parent-distribution evidence before reconsidering the valuation.
+
+In the application, I can reload the saved artifact and recheck it without making another API call. That recheck still cannot clear the current recommendation gate.
+
+## Monitoring and committee ask — approximately 5:35 to 6:50
+
+The decision memo is also preserved in the project. I would revisit the recommendation only after the sources are current and consistently dated, the company valuation is reviewed, cash conversion and parent-distribution capacity are supported, and combined risk, cost, and liquidity evidence are available.
+
+The position limit must also be recomputed whenever the downside or loss budget changes.
+
+The locked experiment supports this caution. With AI closed, increasing the target from 13 percent to 16 percent while keeping the volatility limit fixed removed every feasible ten-point-grid alternative. The predicted weights did not appear, and I preserved that result.
+
+My committee ask is: allow continued paper research, authorize no new capital, and defer system approval for decision use.
+
+The application is ready to demonstrate the workflow and its failure boundaries. Approval should wait for the missing evidence.
+
+Thank you.
+

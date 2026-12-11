@@ -13,7 +13,7 @@ def render(report):
     value = corp['valuation']
     sections = ['# Capstone — executed development output',
         'OpenAI GPT-6 through Codex assisted implementation, checks and drafting. Runtime AI gate: '+bridge['ai_gate']+'. '
-        'Student review/ownership confirmation is pending. For education, not investment advice.',
+        'This offline command intentionally makes no AI call and does not load the retained Purdue artifact. I own the analysis and decision. For education, not investment advice.',
         'Generated UTC: '+report['generated_utc']+'; version '+report['version'],
         '**Action:** '+bridge['action'], '**System verdict:** '+bridge['system_verdict']+' for decision use. Capital authorized: 0%.',
         '## Corporate analysis',
@@ -24,6 +24,11 @@ def render(report):
         f"ETF decision date: {pf['config']['decision_date']}; Treasury {pf['signal']['rate']:.2%}; target {pf['net_return_target']:.2%}; "
         f"{pf['config']['window_months']} monthly returns through {pf['price_source']['last_month'][:7]}.",
         investment.markdown_table(investment.table_rows(pf)),
+        'Return durability diagnostics: raw target '+f"{pf['net_return_target']:.2%}"+
+        '; sized buffer target '+f"{pf['buffer_target']:.2%}"+
+        '; buffer status '+pf['buffer_status']+
+        '; earlier holdout status '+pf['holdout_validation']['status']+'.',
+        'Holdout details:\n```json\n'+json.dumps(pf['holdout_validation'],indent=2)+'\n```',
         'Portfolio settings:\n```json\n'+json.dumps(pf['config'],indent=2)+'\n```',
         '## Corporate-to-investment bridge',
         'The low/selected corporate valuation sets an ELV scenario loss; loss budget divided by loss sets a position limit. '
@@ -32,7 +37,7 @@ def render(report):
         '## Limits and reversal conditions',
         '\n'.join('- '+x for x in bridge['review_reasons']+bridge['reversal_triggers']),
         'Full inputs, linked statements, source metadata, checks and results: results.json. '
-        'No combined return or volatility is claimed. This run is AI-assisted development evidence, not the student locked experiment.']
+        'No combined return or volatility is claimed. This run is AI-assisted development evidence, not my locked experiment.']
     return '\n\n'.join(sections)+'\n'
 
 

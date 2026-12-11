@@ -1,4 +1,4 @@
-"""Development checks; none are the student's AI-off prediction/run."""
+"""Development checks; none are my AI-off prediction/run."""
 from copy import deepcopy
 from datetime import date
 from hashlib import sha256
@@ -18,6 +18,7 @@ import ai_review
 import company_facts
 import custom_portfolio
 import integration
+import monte_carlo
 import watchlist
 from corporate import model as corporate
 from investment import model as investment
@@ -53,6 +54,10 @@ class SystemTests(unittest.TestCase):
         w=np.array(selected['weights'])
         self.assertAlmostEqual(selected['net_return'],float(w@means)-.0025)
         self.assertAlmostEqual(selected['volatility'],float(np.sqrt(w@cov@w)))
+        self.assertEqual(p['buffer_status'],'FAIL — historical cushion below policy buffer')
+        self.assertEqual(p['holdout_validation']['status'],'PASS')
+        self.assertEqual(p['holdout_validation']['holdout_window_months'],60)
+        self.assertEqual(p['holdout_validation']['selected_weights'],selected['weights'])
         self.assertEqual(len(investment.stress_suite()),6)
 
     def test_material_bridge_known_answer_and_funding(self):
@@ -86,6 +91,13 @@ class SystemTests(unittest.TestCase):
         for value in [True,float('nan'),-1.,1.1]:
             with self.assertRaises(ValueError):integration.validate_policy(dict(integration.POLICY,requested_weight=value))
 
+    def test_legacy_portfolio_config_gets_new_defaults(self):
+        legacy=investment.load_config()
+        legacy.pop('return_buffer')
+        result=investment.calculate(legacy)
+        self.assertEqual(result['config']['return_buffer'],investment.load_config()['return_buffer'])
+        self.assertEqual(result['buffer_status'],'FAIL — historical cushion below policy buffer')
+
     def test_source_integrity(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);shutil.copytree(ROOT/'investment/sources',root/'sources')
@@ -113,6 +125,17 @@ class SystemTests(unittest.TestCase):
         self.assertEqual(ai_review.record_response(json.dumps(bad),context,'synthetic','Purdue API')['guard'],'FAIL')
         with self.assertRaises(ValueError):ai_review.record_response(raw,context,'synthetic','Manual after API failure','')
 
+    def test_ai_context_includes_saved_custom_and_monte_carlo_results(self):
+        text=(ROOT/'investment/sources/market/prices.csv').read_text()
+        custom=custom_portfolio.evaluate_csv(text,['BIL','IEF','LQD','VTI'],[.35,0,0,.65],target=.0834)
+        selected=custom['comparisons']['Lowest risk on 10-point grid']
+        simulation=monte_carlo.simulate(custom['selected_price_csv'],selected['weights'],simulations=20,horizon_years=1,annual_cost=.0025,target=.0834,seed=4)
+        context=ai_review.context_for(self.report,custom,simulation)
+        self.assertEqual(context['custom_portfolio']['tickers'],['BIL','IEF','LQD','VTI'])
+        self.assertEqual(context['custom_portfolio']['comparisons']['Lowest risk on 10-point grid']['weights'],selected['weights'])
+        self.assertEqual(context['monte_carlo']['simulations'],20)
+        self.assertIn('Monte Carlo',ai_review.make_prompt(context))
+
     def test_ai_call_request_and_response_guard(self):
         context,raw=self.synthetic_response('uncertain')
         class Response:
@@ -132,6 +155,11 @@ class SystemTests(unittest.TestCase):
             self.assertEqual(direct_req.get_header('Authorization'),'Bearer session-only-test-key')
             self.assertEqual(direct['model'],'explicit-model')
             self.assertNotIn('session-only-test-key',json.dumps(direct))
+
+    def test_ai_call_rejects_non_ascii_api_key(self):
+        context,_=self.synthetic_response()
+        with self.assertRaisesRegex(ValueError,'non-ASCII character'):
+            ai_review.review_evidence(context,'test-model','key-with-a-smart-quote-’')
 
     def test_watchlist_persistence_and_screen(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -158,6 +186,24 @@ class SystemTests(unittest.TestCase):
         with self.assertRaises(ValueError):custom_portfolio.evaluate_csv(text,['ELV'],[1.])
         broken=text.splitlines();del broken[-10]
         with self.assertRaises(ValueError):custom_portfolio.evaluate_csv('\n'.join(broken),c['tickers'],[.25]*4)
+
+    def test_monte_carlo_uses_lowest_risk_10_point_grid(self):
+        text=(ROOT/'investment/sources/market/prices.csv').read_text()
+        portfolio=custom_portfolio.evaluate_csv(text,['BIL','IEF','LQD','VTI'],[.35,0,0,.65],target=.0834)
+        selected=portfolio['comparisons']['Lowest risk on 10-point grid']
+        self.assertIsNotNone(selected)
+        first=monte_carlo.simulate(portfolio['selected_price_csv'],selected['weights'],simulations=200,horizon_years=3,annual_cost=.0025,target=.0834,seed=9)
+        second=monte_carlo.simulate(portfolio['selected_price_csv'],selected['weights'],simulations=200,horizon_years=3,annual_cost=.0025,target=.0834,seed=9)
+        self.assertEqual(first,second)
+        self.assertEqual(first['tickers'],['BIL','IEF','LQD','VTI'])
+        self.assertEqual(first['weights'],selected['weights'])
+        self.assertEqual(sum(row['Simulations'] for row in first['histogram']),200)
+        self.assertLessEqual(first['annualized_return']['p5'],first['annualized_return']['p50'])
+        self.assertLessEqual(first['annualized_return']['p50'],first['annualized_return']['p95'])
+        self.assertGreaterEqual(first['probability_of_loss'],0.)
+        self.assertLessEqual(first['probability_of_loss'],1.)
+        with self.assertRaises(ValueError):monte_carlo.simulate(portfolio['selected_price_csv'],selected['weights'][:-1],simulations=100)
+        with self.assertRaises(ValueError):monte_carlo.simulate(portfolio['selected_price_csv'],selected['weights'],simulations=0)
 
     def test_price_parser_and_missing_data(self):
         raw=json.loads((ROOT/'investment/sources/market/VTI.json').read_text())
@@ -195,6 +241,11 @@ class InterfaceTests(unittest.TestCase):
         next(b for b in app.button if b.label=='Test portfolio').click().run()
         self.assertFalse(app.exception)
         self.assertTrue(any('REVISE' in x.value or 'PAPER' in x.value for x in app.info))
+        app.sidebar.radio[0].set_value('Monte Carlo simulation').run()
+        app.number_input(key='mc_simulations').set_value(100)
+        next(b for b in app.button if b.label=='Run Monte Carlo simulation').click().run()
+        self.assertFalse(app.exception)
+        self.assertTrue(any(m.value=='100' for m in app.metric))
         app.sidebar.radio[0].set_value('Reports & validation').run()
         next(b for b in app.button if b.label=='Demonstrate corporate cash failure across components').click().run()
         self.assertFalse(app.exception)

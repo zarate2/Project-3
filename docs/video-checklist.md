@@ -20,8 +20,8 @@ These are capstone durations. Do not reuse Project 2's shorter limits.
 - Upload three separately titled videos to YouTube, Unlisted or Public, never Private.
 - Check actual exported durations, including all opening/closing material.
 - Enable captions/transcripts and correct material numbers, dates, names, tickers, and finance terms against the recording.
-- Create `docs/transcript-video-1.txt`, `docs/transcript-video-2.txt`, and `docs/transcript-video-3.txt` from the actual final recordings. Include aligned timestamps.
+- Drafts now exist as `docs/transcript-video-1.txt`, `docs/transcript-video-2.txt`, and `docs/transcript-video-3.txt` from the CapCut recordings. Before submission, verify them against the final exported recordings and add/update aligned timestamps.
 - Fill the manifest with final URLs/IDs, titles, durations, actual timestamp indices, and transcript GitHub links.
 - Verify instructional-team access; preserve the submitted recording without replacing or editing it after the deadline.
 
-Transcript files have deliberately not been created yet because no capstone recordings exist. Attach the corrected files to Brightspace and keep matching repository copies.
+Corrected transcript drafts now exist in `docs/`. Final submission still requires checking the wording and timestamps against the exported videos, attaching the corrected files to Brightspace, and keeping matching repository copies.
